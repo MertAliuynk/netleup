@@ -1,0 +1,278 @@
+// Prisma schema
+// Better Auth tabloları (User/Session/Account/Verification) + YKS içerik ve test tabloları.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+// Geliştirmede SQLite. Yayına alırken provider'ı "postgresql" yapıp DATABASE_URL'i değiştirmen yeterli.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Kullanıcı ve oturum (Better Auth) ----------
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  // Profil / hedefler
+  field     String @default("SAY") // SAY | EA | SOZ | DIL
+  examYear  Int    @default(2027)
+  dailyGoal Int    @default(40) // günlük soru hedefi
+  targetNet Int?
+  role      String @default("student") // student | teacher
+
+  tests           Test[]
+  reports         QuestionReport[]
+  notebook        NotebookEntry[]
+  teaching        Classroom[]
+  memberships     ClassMember[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@map("verification")
+}
+
+// ---------- Müfredat ----------
+
+model Subject {
+  id     String  @id @default(cuid())
+  slug   String  @unique
+  name   String
+  exam   String // TYT | AYT
+  color  String // arayüzde kullanılan renk anahtarı
+  order  Int
+  topics Topic[]
+}
+
+model Topic {
+  id          String  @id @default(cuid())
+  slug        String
+  name        String
+  order       Int
+  subjectId   String
+  subject     Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  // Alt kazanımlar, virgülle değil satır satır. Soru üretirken çeşitlilik için kullanılır.
+  outcomes    String  @default("")
+  // Konu anlatımı (Markdown + LaTeX). Boşsa "hazırlanıyor" gösterilir.
+  lesson      String?
+  lessonDraft Boolean @default(false) // AI taslağı, henüz kontrol edilmedi
+
+  questions Question[]
+
+  @@unique([subjectId, slug])
+  @@index([subjectId])
+}
+
+// ---------- Soru havuzu ----------
+
+model Question {
+  id           String   @id @default(cuid())
+  topicId      String
+  topic        Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  stem         String // soru metni (Markdown + LaTeX)
+  options      String // JSON: string[5]
+  correctIndex Int
+  solution     String // adım adım çözüm
+  // JSON: string[5]. Her yanlış şık için "bu şıkkı seçen öğrenci büyük ihtimalle şunu yaptı" notu.
+  distractors  String
+  outcome      String? // hangi alt kazanımı ölçtüğü
+  difficulty   Int // 1 kolay, 2 orta, 3 zor
+  source       String   @default("ai") // ai | seed
+  stemHash     String   @unique // tekrar eden soruları engellemek için
+  verified     Boolean  @default(false)
+  disabled     Boolean  @default(false) // bildirim sonrası havuzdan çıkarıldı
+  createdAt    DateTime @default(now())
+
+  testItems       TestQuestion[]
+  reports         QuestionReport[]
+  notebookEntries NotebookEntry[]
+  assignmentItems AssignmentQuestion[]
+
+  @@index([topicId, verified, disabled])
+}
+
+model QuestionReport {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  reason     String
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, questionId])
+}
+
+// ---------- Testler ----------
+
+model Test {
+  id           String         @id @default(cuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  mode         String // topic | custom | weak | notebook | assignment | exam
+  // practice: her sorudan sonra cevap gösterilir. exam: cevaplar sınav bitince açılır, süre sınırlı.
+  kind         String         @default("practice")
+  examType     String? // tyt | ayt-say | ayt-ea | ayt-soz | brans:<bölüm-id>
+  durationSec  Int? // sadece exam
+  status       String         @default("active") // active | finished
+  createdAt    DateTime       @default(now())
+  finishedAt   DateTime?
+  assignmentId String?
+  assignment   Assignment?    @relation(fields: [assignmentId], references: [id], onDelete: SetNull)
+  items        TestQuestion[]
+
+  @@index([userId, createdAt])
+  @@index([userId, kind])
+  @@index([assignmentId])
+}
+
+model TestQuestion {
+  id            String    @id @default(cuid())
+  testId        String
+  test          Test      @relation(fields: [testId], references: [id], onDelete: Cascade)
+  questionId    String
+  question      Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  order         Int
+  section       String? // denemede bölüm adı ("Türkçe", "Temel Matematik"...)
+  flagged       Boolean   @default(false) // denemede "sonra dön" işareti
+  selectedIndex Int? // null: boş
+  isCorrect     Boolean?
+  answeredAt    DateTime?
+  timeSpentSec  Int?
+
+  @@unique([testId, questionId])
+  @@index([questionId])
+}
+
+// ---------- Yanlış defteri ----------
+
+model NotebookEntry {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId    String
+  question      Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedIndex Int? // ilk yanlışta seçilen şık (null: boş bırakılmış)
+  createdAt     DateTime  @default(now())
+  reviewedAt    DateTime? // "üstünden geçtim" tiki
+  reviewMethod  String? // manual | retry (tekrar çözüp doğru yaptı)
+  note          String?
+
+  @@unique([userId, questionId])
+  @@index([userId, reviewedAt])
+}
+
+// ---------- Öğretmen / sınıf ----------
+
+model Classroom {
+  id        String        @id @default(cuid())
+  name      String
+  code      String        @unique // öğrencilerin katılmak için girdiği kod
+  teacherId String
+  teacher   User          @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  archived  Boolean       @default(false)
+  createdAt DateTime      @default(now())
+
+  members     ClassMember[]
+  assignments Assignment[]
+
+  @@index([teacherId])
+}
+
+model ClassMember {
+  id          String    @id @default(cuid())
+  classroomId String
+  classroom   Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt    DateTime  @default(now())
+
+  @@unique([classroomId, userId])
+  @@index([userId])
+}
+
+model Assignment {
+  id            String    @id @default(cuid())
+  classroomId   String
+  classroom     Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
+  title         String
+  note          String? // öğretmenin açıklaması
+  topicIds      String // JSON: string[]
+  count         Int
+  sameQuestions Boolean   @default(true) // herkese aynı sorular mı
+  dueAt         DateTime?
+  createdAt     DateTime  @default(now())
+
+  questions AssignmentQuestion[]
+  attempts  Test[]
+
+  @@index([classroomId, createdAt])
+}
+
+model AssignmentQuestion {
+  id           String     @id @default(cuid())
+  assignmentId String
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  questionId   String
+  question     Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  order        Int
+
+  @@unique([assignmentId, questionId])
+}
