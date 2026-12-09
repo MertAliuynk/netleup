@@ -14,6 +14,7 @@ import {
   Menu,
   PlusCircle,
   Settings,
+  Shield,
   Timer,
   Users,
   X,
@@ -120,7 +121,12 @@ export function AppShell({
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const items = user.role === "teacher" ? TEACHER_NAV : STUDENT_NAV;
+  const items =
+    user.role === "teacher"
+      ? TEACHER_NAV
+      : user.role === "admin"
+        ? [...STUDENT_NAV, { href: "/yonetim", label: "Yönetim paneli", icon: Shield }]
+        : STUDENT_NAV;
 
   useEffect(() => setOpen(false), [pathname]);
 

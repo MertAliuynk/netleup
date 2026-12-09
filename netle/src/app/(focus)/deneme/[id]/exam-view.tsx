@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Bookmark, ClipboardList, Eraser, X } from "lucide-react";
 
 import { api } from "~/trpc/react";
-import { InlineMarkdown, Markdown } from "~/components/markdown";
+import { InlineMarkdown, QuestionBody } from "~/components/markdown";
 import { EmptyState, Skeleton, Spinner } from "~/components/ui";
 import { cn, LETTERS } from "~/lib/utils";
 
@@ -244,7 +244,7 @@ export function ExamView({ testId }: { testId: string }) {
           </div>
 
           <div className="card px-5 py-6 sm:px-8 sm:py-7">
-            <Markdown className="prose-question">{current.stem}</Markdown>
+            <QuestionBody passage={current.passage} stem={current.stem} />
           </div>
 
           <div className="mt-4 space-y-2.5">

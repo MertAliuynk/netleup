@@ -49,6 +49,16 @@ export type Topic = $Result.DefaultSelection<Prisma.$TopicPayload>
  */
 export type Question = $Result.DefaultSelection<Prisma.$QuestionPayload>
 /**
+ * Model Passage
+ * 
+ */
+export type Passage = $Result.DefaultSelection<Prisma.$PassagePayload>
+/**
+ * Model QuestionRevision
+ * 
+ */
+export type QuestionRevision = $Result.DefaultSelection<Prisma.$QuestionRevisionPayload>
+/**
  * Model QuestionReport
  * 
  */
@@ -276,6 +286,26 @@ export class PrismaClient<
     * ```
     */
   get question(): Prisma.QuestionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.passage`: Exposes CRUD operations for the **Passage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Passages
+    * const passages = await prisma.passage.findMany()
+    * ```
+    */
+  get passage(): Prisma.PassageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.questionRevision`: Exposes CRUD operations for the **QuestionRevision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more QuestionRevisions
+    * const questionRevisions = await prisma.questionRevision.findMany()
+    * ```
+    */
+  get questionRevision(): Prisma.QuestionRevisionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.questionReport`: Exposes CRUD operations for the **QuestionReport** model.
@@ -804,6 +834,8 @@ export namespace Prisma {
     Subject: 'Subject',
     Topic: 'Topic',
     Question: 'Question',
+    Passage: 'Passage',
+    QuestionRevision: 'QuestionRevision',
     QuestionReport: 'QuestionReport',
     Test: 'Test',
     TestQuestion: 'TestQuestion',
@@ -830,7 +862,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "subject" | "topic" | "question" | "questionReport" | "test" | "testQuestion" | "notebookEntry" | "classroom" | "classMember" | "assignment" | "assignmentQuestion"
+      modelProps: "user" | "session" | "account" | "verification" | "subject" | "topic" | "question" | "passage" | "questionRevision" | "questionReport" | "test" | "testQuestion" | "notebookEntry" | "classroom" | "classMember" | "assignment" | "assignmentQuestion"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1349,6 +1381,154 @@ export namespace Prisma {
           count: {
             args: Prisma.QuestionCountArgs<ExtArgs>
             result: $Utils.Optional<QuestionCountAggregateOutputType> | number
+          }
+        }
+      }
+      Passage: {
+        payload: Prisma.$PassagePayload<ExtArgs>
+        fields: Prisma.PassageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PassageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PassageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>
+          }
+          findFirst: {
+            args: Prisma.PassageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PassageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>
+          }
+          findMany: {
+            args: Prisma.PassageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>[]
+          }
+          create: {
+            args: Prisma.PassageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>
+          }
+          createMany: {
+            args: Prisma.PassageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PassageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>[]
+          }
+          delete: {
+            args: Prisma.PassageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>
+          }
+          update: {
+            args: Prisma.PassageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>
+          }
+          deleteMany: {
+            args: Prisma.PassageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PassageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PassageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>[]
+          }
+          upsert: {
+            args: Prisma.PassageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PassagePayload>
+          }
+          aggregate: {
+            args: Prisma.PassageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePassage>
+          }
+          groupBy: {
+            args: Prisma.PassageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PassageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PassageCountArgs<ExtArgs>
+            result: $Utils.Optional<PassageCountAggregateOutputType> | number
+          }
+        }
+      }
+      QuestionRevision: {
+        payload: Prisma.$QuestionRevisionPayload<ExtArgs>
+        fields: Prisma.QuestionRevisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.QuestionRevisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.QuestionRevisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>
+          }
+          findFirst: {
+            args: Prisma.QuestionRevisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.QuestionRevisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>
+          }
+          findMany: {
+            args: Prisma.QuestionRevisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>[]
+          }
+          create: {
+            args: Prisma.QuestionRevisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>
+          }
+          createMany: {
+            args: Prisma.QuestionRevisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.QuestionRevisionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>[]
+          }
+          delete: {
+            args: Prisma.QuestionRevisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>
+          }
+          update: {
+            args: Prisma.QuestionRevisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.QuestionRevisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.QuestionRevisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.QuestionRevisionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>[]
+          }
+          upsert: {
+            args: Prisma.QuestionRevisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QuestionRevisionPayload>
+          }
+          aggregate: {
+            args: Prisma.QuestionRevisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateQuestionRevision>
+          }
+          groupBy: {
+            args: Prisma.QuestionRevisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<QuestionRevisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.QuestionRevisionCountArgs<ExtArgs>
+            result: $Utils.Optional<QuestionRevisionCountAggregateOutputType> | number
           }
         }
       }
@@ -2047,6 +2227,8 @@ export namespace Prisma {
     subject?: SubjectOmit
     topic?: TopicOmit
     question?: QuestionOmit
+    passage?: PassageOmit
+    questionRevision?: QuestionRevisionOmit
     questionReport?: QuestionReportOmit
     test?: TestOmit
     testQuestion?: TestQuestionOmit
@@ -2286,6 +2468,7 @@ export namespace Prisma {
     reports: number
     notebookEntries: number
     assignmentItems: number
+    revisions: number
   }
 
   export type QuestionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2293,6 +2476,7 @@ export namespace Prisma {
     reports?: boolean | QuestionCountOutputTypeCountReportsArgs
     notebookEntries?: boolean | QuestionCountOutputTypeCountNotebookEntriesArgs
     assignmentItems?: boolean | QuestionCountOutputTypeCountAssignmentItemsArgs
+    revisions?: boolean | QuestionCountOutputTypeCountRevisionsArgs
   }
 
   // Custom InputTypes
@@ -2332,6 +2516,44 @@ export namespace Prisma {
    */
   export type QuestionCountOutputTypeCountAssignmentItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AssignmentQuestionWhereInput
+  }
+
+  /**
+   * QuestionCountOutputType without action
+   */
+  export type QuestionCountOutputTypeCountRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: QuestionRevisionWhereInput
+  }
+
+
+  /**
+   * Count Type PassageCountOutputType
+   */
+
+  export type PassageCountOutputType = {
+    questions: number
+  }
+
+  export type PassageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    questions?: boolean | PassageCountOutputTypeCountQuestionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PassageCountOutputType without action
+   */
+  export type PassageCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PassageCountOutputType
+     */
+    select?: PassageCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PassageCountOutputType without action
+   */
+  export type PassageCountOutputTypeCountQuestionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: QuestionWhereInput
   }
 
 
@@ -3476,6 +3698,7 @@ export namespace Prisma {
      * The data used to create many Users.
      */
     data: UserCreateManyInput | UserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -3494,6 +3717,7 @@ export namespace Prisma {
      * The data used to create many Users.
      */
     data: UserCreateManyInput | UserCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -4731,6 +4955,7 @@ export namespace Prisma {
      * The data used to create many Sessions.
      */
     data: SessionCreateManyInput | SessionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -4749,6 +4974,7 @@ export namespace Prisma {
      * The data used to create many Sessions.
      */
     data: SessionCreateManyInput | SessionCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5891,6 +6117,7 @@ export namespace Prisma {
      * The data used to create many Accounts.
      */
     data: AccountCreateManyInput | AccountCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -5909,6 +6136,7 @@ export namespace Prisma {
      * The data used to create many Accounts.
      */
     data: AccountCreateManyInput | AccountCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -6921,6 +7149,7 @@ export namespace Prisma {
      * The data used to create many Verifications.
      */
     data: VerificationCreateManyInput | VerificationCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -6939,6 +7168,7 @@ export namespace Prisma {
      * The data used to create many Verifications.
      */
     data: VerificationCreateManyInput | VerificationCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -7996,6 +8226,7 @@ export namespace Prisma {
      * The data used to create many Subjects.
      */
     data: SubjectCreateManyInput | SubjectCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -8014,6 +8245,7 @@ export namespace Prisma {
      * The data used to create many Subjects.
      */
     data: SubjectCreateManyInput | SubjectCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -8224,6 +8456,7 @@ export namespace Prisma {
     outcomes: string | null
     lesson: string | null
     lessonDraft: boolean | null
+    updatedAt: Date | null
   }
 
   export type TopicMaxAggregateOutputType = {
@@ -8235,6 +8468,7 @@ export namespace Prisma {
     outcomes: string | null
     lesson: string | null
     lessonDraft: boolean | null
+    updatedAt: Date | null
   }
 
   export type TopicCountAggregateOutputType = {
@@ -8246,6 +8480,7 @@ export namespace Prisma {
     outcomes: number
     lesson: number
     lessonDraft: number
+    updatedAt: number
     _all: number
   }
 
@@ -8267,6 +8502,7 @@ export namespace Prisma {
     outcomes?: true
     lesson?: true
     lessonDraft?: true
+    updatedAt?: true
   }
 
   export type TopicMaxAggregateInputType = {
@@ -8278,6 +8514,7 @@ export namespace Prisma {
     outcomes?: true
     lesson?: true
     lessonDraft?: true
+    updatedAt?: true
   }
 
   export type TopicCountAggregateInputType = {
@@ -8289,6 +8526,7 @@ export namespace Prisma {
     outcomes?: true
     lesson?: true
     lessonDraft?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -8387,6 +8625,7 @@ export namespace Prisma {
     outcomes: string
     lesson: string | null
     lessonDraft: boolean
+    updatedAt: Date
     _count: TopicCountAggregateOutputType | null
     _avg: TopicAvgAggregateOutputType | null
     _sum: TopicSumAggregateOutputType | null
@@ -8417,6 +8656,7 @@ export namespace Prisma {
     outcomes?: boolean
     lesson?: boolean
     lessonDraft?: boolean
+    updatedAt?: boolean
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
     questions?: boolean | Topic$questionsArgs<ExtArgs>
     _count?: boolean | TopicCountOutputTypeDefaultArgs<ExtArgs>
@@ -8431,6 +8671,7 @@ export namespace Prisma {
     outcomes?: boolean
     lesson?: boolean
     lessonDraft?: boolean
+    updatedAt?: boolean
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["topic"]>
 
@@ -8443,6 +8684,7 @@ export namespace Prisma {
     outcomes?: boolean
     lesson?: boolean
     lessonDraft?: boolean
+    updatedAt?: boolean
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["topic"]>
 
@@ -8455,9 +8697,10 @@ export namespace Prisma {
     outcomes?: boolean
     lesson?: boolean
     lessonDraft?: boolean
+    updatedAt?: boolean
   }
 
-  export type TopicOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "order" | "subjectId" | "outcomes" | "lesson" | "lessonDraft", ExtArgs["result"]["topic"]>
+  export type TopicOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "name" | "order" | "subjectId" | "outcomes" | "lesson" | "lessonDraft" | "updatedAt", ExtArgs["result"]["topic"]>
   export type TopicInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
     questions?: boolean | Topic$questionsArgs<ExtArgs>
@@ -8485,6 +8728,7 @@ export namespace Prisma {
       outcomes: string
       lesson: string | null
       lessonDraft: boolean
+      updatedAt: Date
     }, ExtArgs["result"]["topic"]>
     composites: {}
   }
@@ -8918,6 +9162,7 @@ export namespace Prisma {
     readonly outcomes: FieldRef<"Topic", 'String'>
     readonly lesson: FieldRef<"Topic", 'String'>
     readonly lessonDraft: FieldRef<"Topic", 'Boolean'>
+    readonly updatedAt: FieldRef<"Topic", 'DateTime'>
   }
     
 
@@ -9147,6 +9392,7 @@ export namespace Prisma {
      * The data used to create many Topics.
      */
     data: TopicCreateManyInput | TopicCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -9165,6 +9411,7 @@ export namespace Prisma {
      * The data used to create many Topics.
      */
     data: TopicCreateManyInput | TopicCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -9378,53 +9625,80 @@ export namespace Prisma {
 
   export type QuestionMinAggregateOutputType = {
     id: string | null
+    code: string | null
     topicId: string | null
+    type: string | null
+    passageId: string | null
     stem: string | null
     options: string | null
     correctIndex: number | null
     solution: string | null
+    altSolution: string | null
     distractors: string | null
     outcome: string | null
     difficulty: number | null
+    tags: string | null
     source: string | null
+    sourceNote: string | null
+    editorNote: string | null
     stemHash: string | null
     verified: boolean | null
     disabled: boolean | null
+    createdById: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type QuestionMaxAggregateOutputType = {
     id: string | null
+    code: string | null
     topicId: string | null
+    type: string | null
+    passageId: string | null
     stem: string | null
     options: string | null
     correctIndex: number | null
     solution: string | null
+    altSolution: string | null
     distractors: string | null
     outcome: string | null
     difficulty: number | null
+    tags: string | null
     source: string | null
+    sourceNote: string | null
+    editorNote: string | null
     stemHash: string | null
     verified: boolean | null
     disabled: boolean | null
+    createdById: string | null
     createdAt: Date | null
+    updatedAt: Date | null
   }
 
   export type QuestionCountAggregateOutputType = {
     id: number
+    code: number
     topicId: number
+    type: number
+    passageId: number
     stem: number
     options: number
     correctIndex: number
     solution: number
+    altSolution: number
     distractors: number
     outcome: number
     difficulty: number
+    tags: number
     source: number
+    sourceNote: number
+    editorNote: number
     stemHash: number
     verified: number
     disabled: number
+    createdById: number
     createdAt: number
+    updatedAt: number
     _all: number
   }
 
@@ -9441,53 +9715,80 @@ export namespace Prisma {
 
   export type QuestionMinAggregateInputType = {
     id?: true
+    code?: true
     topicId?: true
+    type?: true
+    passageId?: true
     stem?: true
     options?: true
     correctIndex?: true
     solution?: true
+    altSolution?: true
     distractors?: true
     outcome?: true
     difficulty?: true
+    tags?: true
     source?: true
+    sourceNote?: true
+    editorNote?: true
     stemHash?: true
     verified?: true
     disabled?: true
+    createdById?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type QuestionMaxAggregateInputType = {
     id?: true
+    code?: true
     topicId?: true
+    type?: true
+    passageId?: true
     stem?: true
     options?: true
     correctIndex?: true
     solution?: true
+    altSolution?: true
     distractors?: true
     outcome?: true
     difficulty?: true
+    tags?: true
     source?: true
+    sourceNote?: true
+    editorNote?: true
     stemHash?: true
     verified?: true
     disabled?: true
+    createdById?: true
     createdAt?: true
+    updatedAt?: true
   }
 
   export type QuestionCountAggregateInputType = {
     id?: true
+    code?: true
     topicId?: true
+    type?: true
+    passageId?: true
     stem?: true
     options?: true
     correctIndex?: true
     solution?: true
+    altSolution?: true
     distractors?: true
     outcome?: true
     difficulty?: true
+    tags?: true
     source?: true
+    sourceNote?: true
+    editorNote?: true
     stemHash?: true
     verified?: true
     disabled?: true
+    createdById?: true
     createdAt?: true
+    updatedAt?: true
     _all?: true
   }
 
@@ -9579,19 +9880,28 @@ export namespace Prisma {
 
   export type QuestionGroupByOutputType = {
     id: string
+    code: string | null
     topicId: string
+    type: string
+    passageId: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution: string | null
     distractors: string
     outcome: string | null
     difficulty: number
+    tags: string
     source: string
+    sourceNote: string | null
+    editorNote: string | null
     stemHash: string
     verified: boolean
     disabled: boolean
+    createdById: string | null
     createdAt: Date
+    updatedAt: Date
     _count: QuestionCountAggregateOutputType | null
     _avg: QuestionAvgAggregateOutputType | null
     _sum: QuestionSumAggregateOutputType | null
@@ -9615,120 +9925,175 @@ export namespace Prisma {
 
   export type QuestionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    code?: boolean
     topicId?: boolean
+    type?: boolean
+    passageId?: boolean
     stem?: boolean
     options?: boolean
     correctIndex?: boolean
     solution?: boolean
+    altSolution?: boolean
     distractors?: boolean
     outcome?: boolean
     difficulty?: boolean
+    tags?: boolean
     source?: boolean
+    sourceNote?: boolean
+    editorNote?: boolean
     stemHash?: boolean
     verified?: boolean
     disabled?: boolean
+    createdById?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     topic?: boolean | TopicDefaultArgs<ExtArgs>
+    passage?: boolean | Question$passageArgs<ExtArgs>
     testItems?: boolean | Question$testItemsArgs<ExtArgs>
     reports?: boolean | Question$reportsArgs<ExtArgs>
     notebookEntries?: boolean | Question$notebookEntriesArgs<ExtArgs>
     assignmentItems?: boolean | Question$assignmentItemsArgs<ExtArgs>
+    revisions?: boolean | Question$revisionsArgs<ExtArgs>
     _count?: boolean | QuestionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["question"]>
 
   export type QuestionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    code?: boolean
     topicId?: boolean
+    type?: boolean
+    passageId?: boolean
     stem?: boolean
     options?: boolean
     correctIndex?: boolean
     solution?: boolean
+    altSolution?: boolean
     distractors?: boolean
     outcome?: boolean
     difficulty?: boolean
+    tags?: boolean
     source?: boolean
+    sourceNote?: boolean
+    editorNote?: boolean
     stemHash?: boolean
     verified?: boolean
     disabled?: boolean
+    createdById?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     topic?: boolean | TopicDefaultArgs<ExtArgs>
+    passage?: boolean | Question$passageArgs<ExtArgs>
   }, ExtArgs["result"]["question"]>
 
   export type QuestionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    code?: boolean
     topicId?: boolean
+    type?: boolean
+    passageId?: boolean
     stem?: boolean
     options?: boolean
     correctIndex?: boolean
     solution?: boolean
+    altSolution?: boolean
     distractors?: boolean
     outcome?: boolean
     difficulty?: boolean
+    tags?: boolean
     source?: boolean
+    sourceNote?: boolean
+    editorNote?: boolean
     stemHash?: boolean
     verified?: boolean
     disabled?: boolean
+    createdById?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
     topic?: boolean | TopicDefaultArgs<ExtArgs>
+    passage?: boolean | Question$passageArgs<ExtArgs>
   }, ExtArgs["result"]["question"]>
 
   export type QuestionSelectScalar = {
     id?: boolean
+    code?: boolean
     topicId?: boolean
+    type?: boolean
+    passageId?: boolean
     stem?: boolean
     options?: boolean
     correctIndex?: boolean
     solution?: boolean
+    altSolution?: boolean
     distractors?: boolean
     outcome?: boolean
     difficulty?: boolean
+    tags?: boolean
     source?: boolean
+    sourceNote?: boolean
+    editorNote?: boolean
     stemHash?: boolean
     verified?: boolean
     disabled?: boolean
+    createdById?: boolean
     createdAt?: boolean
+    updatedAt?: boolean
   }
 
-  export type QuestionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "topicId" | "stem" | "options" | "correctIndex" | "solution" | "distractors" | "outcome" | "difficulty" | "source" | "stemHash" | "verified" | "disabled" | "createdAt", ExtArgs["result"]["question"]>
+  export type QuestionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "topicId" | "type" | "passageId" | "stem" | "options" | "correctIndex" | "solution" | "altSolution" | "distractors" | "outcome" | "difficulty" | "tags" | "source" | "sourceNote" | "editorNote" | "stemHash" | "verified" | "disabled" | "createdById" | "createdAt" | "updatedAt", ExtArgs["result"]["question"]>
   export type QuestionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     topic?: boolean | TopicDefaultArgs<ExtArgs>
+    passage?: boolean | Question$passageArgs<ExtArgs>
     testItems?: boolean | Question$testItemsArgs<ExtArgs>
     reports?: boolean | Question$reportsArgs<ExtArgs>
     notebookEntries?: boolean | Question$notebookEntriesArgs<ExtArgs>
     assignmentItems?: boolean | Question$assignmentItemsArgs<ExtArgs>
+    revisions?: boolean | Question$revisionsArgs<ExtArgs>
     _count?: boolean | QuestionCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type QuestionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     topic?: boolean | TopicDefaultArgs<ExtArgs>
+    passage?: boolean | Question$passageArgs<ExtArgs>
   }
   export type QuestionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     topic?: boolean | TopicDefaultArgs<ExtArgs>
+    passage?: boolean | Question$passageArgs<ExtArgs>
   }
 
   export type $QuestionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Question"
     objects: {
       topic: Prisma.$TopicPayload<ExtArgs>
+      passage: Prisma.$PassagePayload<ExtArgs> | null
       testItems: Prisma.$TestQuestionPayload<ExtArgs>[]
       reports: Prisma.$QuestionReportPayload<ExtArgs>[]
       notebookEntries: Prisma.$NotebookEntryPayload<ExtArgs>[]
       assignmentItems: Prisma.$AssignmentQuestionPayload<ExtArgs>[]
+      revisions: Prisma.$QuestionRevisionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      code: string | null
       topicId: string
+      type: string
+      passageId: string | null
       stem: string
       options: string
       correctIndex: number
       solution: string
+      altSolution: string | null
       distractors: string
       outcome: string | null
       difficulty: number
+      tags: string
       source: string
+      sourceNote: string | null
+      editorNote: string | null
       stemHash: string
       verified: boolean
       disabled: boolean
+      createdById: string | null
       createdAt: Date
+      updatedAt: Date
     }, ExtArgs["result"]["question"]>
     composites: {}
   }
@@ -10124,10 +10489,12 @@ export namespace Prisma {
   export interface Prisma__QuestionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     topic<T extends TopicDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TopicDefaultArgs<ExtArgs>>): Prisma__TopicClient<$Result.GetResult<Prisma.$TopicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    passage<T extends Question$passageArgs<ExtArgs> = {}>(args?: Subset<T, Question$passageArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     testItems<T extends Question$testItemsArgs<ExtArgs> = {}>(args?: Subset<T, Question$testItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TestQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reports<T extends Question$reportsArgs<ExtArgs> = {}>(args?: Subset<T, Question$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuestionReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notebookEntries<T extends Question$notebookEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Question$notebookEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotebookEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     assignmentItems<T extends Question$assignmentItemsArgs<ExtArgs> = {}>(args?: Subset<T, Question$assignmentItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssignmentQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    revisions<T extends Question$revisionsArgs<ExtArgs> = {}>(args?: Subset<T, Question$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10158,19 +10525,28 @@ export namespace Prisma {
    */
   interface QuestionFieldRefs {
     readonly id: FieldRef<"Question", 'String'>
+    readonly code: FieldRef<"Question", 'String'>
     readonly topicId: FieldRef<"Question", 'String'>
+    readonly type: FieldRef<"Question", 'String'>
+    readonly passageId: FieldRef<"Question", 'String'>
     readonly stem: FieldRef<"Question", 'String'>
     readonly options: FieldRef<"Question", 'String'>
     readonly correctIndex: FieldRef<"Question", 'Int'>
     readonly solution: FieldRef<"Question", 'String'>
+    readonly altSolution: FieldRef<"Question", 'String'>
     readonly distractors: FieldRef<"Question", 'String'>
     readonly outcome: FieldRef<"Question", 'String'>
     readonly difficulty: FieldRef<"Question", 'Int'>
+    readonly tags: FieldRef<"Question", 'String'>
     readonly source: FieldRef<"Question", 'String'>
+    readonly sourceNote: FieldRef<"Question", 'String'>
+    readonly editorNote: FieldRef<"Question", 'String'>
     readonly stemHash: FieldRef<"Question", 'String'>
     readonly verified: FieldRef<"Question", 'Boolean'>
     readonly disabled: FieldRef<"Question", 'Boolean'>
+    readonly createdById: FieldRef<"Question", 'String'>
     readonly createdAt: FieldRef<"Question", 'DateTime'>
+    readonly updatedAt: FieldRef<"Question", 'DateTime'>
   }
     
 
@@ -10400,6 +10776,7 @@ export namespace Prisma {
      * The data used to create many Questions.
      */
     data: QuestionCreateManyInput | QuestionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -10418,6 +10795,7 @@ export namespace Prisma {
      * The data used to create many Questions.
      */
     data: QuestionCreateManyInput | QuestionCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -10565,6 +10943,25 @@ export namespace Prisma {
   }
 
   /**
+   * Question.passage
+   */
+  export type Question$passageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    where?: PassageWhereInput
+  }
+
+  /**
    * Question.testItems
    */
   export type Question$testItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10661,6 +11058,30 @@ export namespace Prisma {
   }
 
   /**
+   * Question.revisions
+   */
+  export type Question$revisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    where?: QuestionRevisionWhereInput
+    orderBy?: QuestionRevisionOrderByWithRelationInput | QuestionRevisionOrderByWithRelationInput[]
+    cursor?: QuestionRevisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: QuestionRevisionScalarFieldEnum | QuestionRevisionScalarFieldEnum[]
+  }
+
+  /**
    * Question without action
    */
   export type QuestionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10676,6 +11097,2173 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: QuestionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Passage
+   */
+
+  export type AggregatePassage = {
+    _count: PassageCountAggregateOutputType | null
+    _min: PassageMinAggregateOutputType | null
+    _max: PassageMaxAggregateOutputType | null
+  }
+
+  export type PassageMinAggregateOutputType = {
+    id: string | null
+    title: string | null
+    body: string | null
+    subjectId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PassageMaxAggregateOutputType = {
+    id: string | null
+    title: string | null
+    body: string | null
+    subjectId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PassageCountAggregateOutputType = {
+    id: number
+    title: number
+    body: number
+    subjectId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PassageMinAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    subjectId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PassageMaxAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    subjectId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PassageCountAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    subjectId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PassageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Passage to aggregate.
+     */
+    where?: PassageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Passages to fetch.
+     */
+    orderBy?: PassageOrderByWithRelationInput | PassageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PassageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Passages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Passages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Passages
+    **/
+    _count?: true | PassageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PassageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PassageMaxAggregateInputType
+  }
+
+  export type GetPassageAggregateType<T extends PassageAggregateArgs> = {
+        [P in keyof T & keyof AggregatePassage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePassage[P]>
+      : GetScalarType<T[P], AggregatePassage[P]>
+  }
+
+
+
+
+  export type PassageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PassageWhereInput
+    orderBy?: PassageOrderByWithAggregationInput | PassageOrderByWithAggregationInput[]
+    by: PassageScalarFieldEnum[] | PassageScalarFieldEnum
+    having?: PassageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PassageCountAggregateInputType | true
+    _min?: PassageMinAggregateInputType
+    _max?: PassageMaxAggregateInputType
+  }
+
+  export type PassageGroupByOutputType = {
+    id: string
+    title: string
+    body: string
+    subjectId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PassageCountAggregateOutputType | null
+    _min: PassageMinAggregateOutputType | null
+    _max: PassageMaxAggregateOutputType | null
+  }
+
+  type GetPassageGroupByPayload<T extends PassageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PassageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PassageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PassageGroupByOutputType[P]>
+            : GetScalarType<T[P], PassageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PassageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    subjectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    questions?: boolean | Passage$questionsArgs<ExtArgs>
+    _count?: boolean | PassageCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["passage"]>
+
+  export type PassageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    subjectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["passage"]>
+
+  export type PassageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    subjectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["passage"]>
+
+  export type PassageSelectScalar = {
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    subjectId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PassageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "body" | "subjectId" | "createdAt" | "updatedAt", ExtArgs["result"]["passage"]>
+  export type PassageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    questions?: boolean | Passage$questionsArgs<ExtArgs>
+    _count?: boolean | PassageCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PassageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type PassageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $PassagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Passage"
+    objects: {
+      questions: Prisma.$QuestionPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      title: string
+      body: string
+      subjectId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["passage"]>
+    composites: {}
+  }
+
+  type PassageGetPayload<S extends boolean | null | undefined | PassageDefaultArgs> = $Result.GetResult<Prisma.$PassagePayload, S>
+
+  type PassageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PassageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PassageCountAggregateInputType | true
+    }
+
+  export interface PassageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Passage'], meta: { name: 'Passage' } }
+    /**
+     * Find zero or one Passage that matches the filter.
+     * @param {PassageFindUniqueArgs} args - Arguments to find a Passage
+     * @example
+     * // Get one Passage
+     * const passage = await prisma.passage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PassageFindUniqueArgs>(args: SelectSubset<T, PassageFindUniqueArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Passage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PassageFindUniqueOrThrowArgs} args - Arguments to find a Passage
+     * @example
+     * // Get one Passage
+     * const passage = await prisma.passage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PassageFindUniqueOrThrowArgs>(args: SelectSubset<T, PassageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Passage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PassageFindFirstArgs} args - Arguments to find a Passage
+     * @example
+     * // Get one Passage
+     * const passage = await prisma.passage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PassageFindFirstArgs>(args?: SelectSubset<T, PassageFindFirstArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Passage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PassageFindFirstOrThrowArgs} args - Arguments to find a Passage
+     * @example
+     * // Get one Passage
+     * const passage = await prisma.passage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PassageFindFirstOrThrowArgs>(args?: SelectSubset<T, PassageFindFirstOrThrowArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Passages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PassageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Passages
+     * const passages = await prisma.passage.findMany()
+     * 
+     * // Get first 10 Passages
+     * const passages = await prisma.passage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const passageWithIdOnly = await prisma.passage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PassageFindManyArgs>(args?: SelectSubset<T, PassageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Passage.
+     * @param {PassageCreateArgs} args - Arguments to create a Passage.
+     * @example
+     * // Create one Passage
+     * const Passage = await prisma.passage.create({
+     *   data: {
+     *     // ... data to create a Passage
+     *   }
+     * })
+     * 
+     */
+    create<T extends PassageCreateArgs>(args: SelectSubset<T, PassageCreateArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Passages.
+     * @param {PassageCreateManyArgs} args - Arguments to create many Passages.
+     * @example
+     * // Create many Passages
+     * const passage = await prisma.passage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PassageCreateManyArgs>(args?: SelectSubset<T, PassageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Passages and returns the data saved in the database.
+     * @param {PassageCreateManyAndReturnArgs} args - Arguments to create many Passages.
+     * @example
+     * // Create many Passages
+     * const passage = await prisma.passage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Passages and only return the `id`
+     * const passageWithIdOnly = await prisma.passage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PassageCreateManyAndReturnArgs>(args?: SelectSubset<T, PassageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Passage.
+     * @param {PassageDeleteArgs} args - Arguments to delete one Passage.
+     * @example
+     * // Delete one Passage
+     * const Passage = await prisma.passage.delete({
+     *   where: {
+     *     // ... filter to delete one Passage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PassageDeleteArgs>(args: SelectSubset<T, PassageDeleteArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Passage.
+     * @param {PassageUpdateArgs} args - Arguments to update one Passage.
+     * @example
+     * // Update one Passage
+     * const passage = await prisma.passage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PassageUpdateArgs>(args: SelectSubset<T, PassageUpdateArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Passages.
+     * @param {PassageDeleteManyArgs} args - Arguments to filter Passages to delete.
+     * @example
+     * // Delete a few Passages
+     * const { count } = await prisma.passage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PassageDeleteManyArgs>(args?: SelectSubset<T, PassageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Passages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PassageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Passages
+     * const passage = await prisma.passage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PassageUpdateManyArgs>(args: SelectSubset<T, PassageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Passages and returns the data updated in the database.
+     * @param {PassageUpdateManyAndReturnArgs} args - Arguments to update many Passages.
+     * @example
+     * // Update many Passages
+     * const passage = await prisma.passage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Passages and only return the `id`
+     * const passageWithIdOnly = await prisma.passage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PassageUpdateManyAndReturnArgs>(args: SelectSubset<T, PassageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Passage.
+     * @param {PassageUpsertArgs} args - Arguments to update or create a Passage.
+     * @example
+     * // Update or create a Passage
+     * const passage = await prisma.passage.upsert({
+     *   create: {
+     *     // ... data to create a Passage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Passage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PassageUpsertArgs>(args: SelectSubset<T, PassageUpsertArgs<ExtArgs>>): Prisma__PassageClient<$Result.GetResult<Prisma.$PassagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Passages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PassageCountArgs} args - Arguments to filter Passages to count.
+     * @example
+     * // Count the number of Passages
+     * const count = await prisma.passage.count({
+     *   where: {
+     *     // ... the filter for the Passages we want to count
+     *   }
+     * })
+    **/
+    count<T extends PassageCountArgs>(
+      args?: Subset<T, PassageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PassageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Passage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PassageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PassageAggregateArgs>(args: Subset<T, PassageAggregateArgs>): Prisma.PrismaPromise<GetPassageAggregateType<T>>
+
+    /**
+     * Group by Passage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PassageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PassageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PassageGroupByArgs['orderBy'] }
+        : { orderBy?: PassageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PassageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPassageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Passage model
+   */
+  readonly fields: PassageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Passage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PassageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    questions<T extends Passage$questionsArgs<ExtArgs> = {}>(args?: Subset<T, Passage$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Passage model
+   */
+  interface PassageFieldRefs {
+    readonly id: FieldRef<"Passage", 'String'>
+    readonly title: FieldRef<"Passage", 'String'>
+    readonly body: FieldRef<"Passage", 'String'>
+    readonly subjectId: FieldRef<"Passage", 'String'>
+    readonly createdAt: FieldRef<"Passage", 'DateTime'>
+    readonly updatedAt: FieldRef<"Passage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Passage findUnique
+   */
+  export type PassageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * Filter, which Passage to fetch.
+     */
+    where: PassageWhereUniqueInput
+  }
+
+  /**
+   * Passage findUniqueOrThrow
+   */
+  export type PassageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * Filter, which Passage to fetch.
+     */
+    where: PassageWhereUniqueInput
+  }
+
+  /**
+   * Passage findFirst
+   */
+  export type PassageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * Filter, which Passage to fetch.
+     */
+    where?: PassageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Passages to fetch.
+     */
+    orderBy?: PassageOrderByWithRelationInput | PassageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Passages.
+     */
+    cursor?: PassageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Passages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Passages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Passages.
+     */
+    distinct?: PassageScalarFieldEnum | PassageScalarFieldEnum[]
+  }
+
+  /**
+   * Passage findFirstOrThrow
+   */
+  export type PassageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * Filter, which Passage to fetch.
+     */
+    where?: PassageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Passages to fetch.
+     */
+    orderBy?: PassageOrderByWithRelationInput | PassageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Passages.
+     */
+    cursor?: PassageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Passages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Passages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Passages.
+     */
+    distinct?: PassageScalarFieldEnum | PassageScalarFieldEnum[]
+  }
+
+  /**
+   * Passage findMany
+   */
+  export type PassageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * Filter, which Passages to fetch.
+     */
+    where?: PassageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Passages to fetch.
+     */
+    orderBy?: PassageOrderByWithRelationInput | PassageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Passages.
+     */
+    cursor?: PassageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Passages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Passages.
+     */
+    skip?: number
+    distinct?: PassageScalarFieldEnum | PassageScalarFieldEnum[]
+  }
+
+  /**
+   * Passage create
+   */
+  export type PassageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Passage.
+     */
+    data: XOR<PassageCreateInput, PassageUncheckedCreateInput>
+  }
+
+  /**
+   * Passage createMany
+   */
+  export type PassageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Passages.
+     */
+    data: PassageCreateManyInput | PassageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Passage createManyAndReturn
+   */
+  export type PassageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * The data used to create many Passages.
+     */
+    data: PassageCreateManyInput | PassageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Passage update
+   */
+  export type PassageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Passage.
+     */
+    data: XOR<PassageUpdateInput, PassageUncheckedUpdateInput>
+    /**
+     * Choose, which Passage to update.
+     */
+    where: PassageWhereUniqueInput
+  }
+
+  /**
+   * Passage updateMany
+   */
+  export type PassageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Passages.
+     */
+    data: XOR<PassageUpdateManyMutationInput, PassageUncheckedUpdateManyInput>
+    /**
+     * Filter which Passages to update
+     */
+    where?: PassageWhereInput
+    /**
+     * Limit how many Passages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Passage updateManyAndReturn
+   */
+  export type PassageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * The data used to update Passages.
+     */
+    data: XOR<PassageUpdateManyMutationInput, PassageUncheckedUpdateManyInput>
+    /**
+     * Filter which Passages to update
+     */
+    where?: PassageWhereInput
+    /**
+     * Limit how many Passages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Passage upsert
+   */
+  export type PassageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Passage to update in case it exists.
+     */
+    where: PassageWhereUniqueInput
+    /**
+     * In case the Passage found by the `where` argument doesn't exist, create a new Passage with this data.
+     */
+    create: XOR<PassageCreateInput, PassageUncheckedCreateInput>
+    /**
+     * In case the Passage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PassageUpdateInput, PassageUncheckedUpdateInput>
+  }
+
+  /**
+   * Passage delete
+   */
+  export type PassageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+    /**
+     * Filter which Passage to delete.
+     */
+    where: PassageWhereUniqueInput
+  }
+
+  /**
+   * Passage deleteMany
+   */
+  export type PassageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Passages to delete
+     */
+    where?: PassageWhereInput
+    /**
+     * Limit how many Passages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Passage.questions
+   */
+  export type Passage$questionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Question
+     */
+    select?: QuestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Question
+     */
+    omit?: QuestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionInclude<ExtArgs> | null
+    where?: QuestionWhereInput
+    orderBy?: QuestionOrderByWithRelationInput | QuestionOrderByWithRelationInput[]
+    cursor?: QuestionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: QuestionScalarFieldEnum | QuestionScalarFieldEnum[]
+  }
+
+  /**
+   * Passage without action
+   */
+  export type PassageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Passage
+     */
+    select?: PassageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Passage
+     */
+    omit?: PassageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PassageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model QuestionRevision
+   */
+
+  export type AggregateQuestionRevision = {
+    _count: QuestionRevisionCountAggregateOutputType | null
+    _min: QuestionRevisionMinAggregateOutputType | null
+    _max: QuestionRevisionMaxAggregateOutputType | null
+  }
+
+  export type QuestionRevisionMinAggregateOutputType = {
+    id: string | null
+    questionId: string | null
+    snapshot: string | null
+    summary: string | null
+    authorId: string | null
+    authorName: string | null
+    createdAt: Date | null
+  }
+
+  export type QuestionRevisionMaxAggregateOutputType = {
+    id: string | null
+    questionId: string | null
+    snapshot: string | null
+    summary: string | null
+    authorId: string | null
+    authorName: string | null
+    createdAt: Date | null
+  }
+
+  export type QuestionRevisionCountAggregateOutputType = {
+    id: number
+    questionId: number
+    snapshot: number
+    summary: number
+    authorId: number
+    authorName: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type QuestionRevisionMinAggregateInputType = {
+    id?: true
+    questionId?: true
+    snapshot?: true
+    summary?: true
+    authorId?: true
+    authorName?: true
+    createdAt?: true
+  }
+
+  export type QuestionRevisionMaxAggregateInputType = {
+    id?: true
+    questionId?: true
+    snapshot?: true
+    summary?: true
+    authorId?: true
+    authorName?: true
+    createdAt?: true
+  }
+
+  export type QuestionRevisionCountAggregateInputType = {
+    id?: true
+    questionId?: true
+    snapshot?: true
+    summary?: true
+    authorId?: true
+    authorName?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type QuestionRevisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which QuestionRevision to aggregate.
+     */
+    where?: QuestionRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QuestionRevisions to fetch.
+     */
+    orderBy?: QuestionRevisionOrderByWithRelationInput | QuestionRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: QuestionRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QuestionRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QuestionRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned QuestionRevisions
+    **/
+    _count?: true | QuestionRevisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: QuestionRevisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: QuestionRevisionMaxAggregateInputType
+  }
+
+  export type GetQuestionRevisionAggregateType<T extends QuestionRevisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateQuestionRevision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateQuestionRevision[P]>
+      : GetScalarType<T[P], AggregateQuestionRevision[P]>
+  }
+
+
+
+
+  export type QuestionRevisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: QuestionRevisionWhereInput
+    orderBy?: QuestionRevisionOrderByWithAggregationInput | QuestionRevisionOrderByWithAggregationInput[]
+    by: QuestionRevisionScalarFieldEnum[] | QuestionRevisionScalarFieldEnum
+    having?: QuestionRevisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: QuestionRevisionCountAggregateInputType | true
+    _min?: QuestionRevisionMinAggregateInputType
+    _max?: QuestionRevisionMaxAggregateInputType
+  }
+
+  export type QuestionRevisionGroupByOutputType = {
+    id: string
+    questionId: string
+    snapshot: string
+    summary: string
+    authorId: string | null
+    authorName: string | null
+    createdAt: Date
+    _count: QuestionRevisionCountAggregateOutputType | null
+    _min: QuestionRevisionMinAggregateOutputType | null
+    _max: QuestionRevisionMaxAggregateOutputType | null
+  }
+
+  type GetQuestionRevisionGroupByPayload<T extends QuestionRevisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<QuestionRevisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof QuestionRevisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], QuestionRevisionGroupByOutputType[P]>
+            : GetScalarType<T[P], QuestionRevisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type QuestionRevisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    questionId?: boolean
+    snapshot?: boolean
+    summary?: boolean
+    authorId?: boolean
+    authorName?: boolean
+    createdAt?: boolean
+    question?: boolean | QuestionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["questionRevision"]>
+
+  export type QuestionRevisionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    questionId?: boolean
+    snapshot?: boolean
+    summary?: boolean
+    authorId?: boolean
+    authorName?: boolean
+    createdAt?: boolean
+    question?: boolean | QuestionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["questionRevision"]>
+
+  export type QuestionRevisionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    questionId?: boolean
+    snapshot?: boolean
+    summary?: boolean
+    authorId?: boolean
+    authorName?: boolean
+    createdAt?: boolean
+    question?: boolean | QuestionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["questionRevision"]>
+
+  export type QuestionRevisionSelectScalar = {
+    id?: boolean
+    questionId?: boolean
+    snapshot?: boolean
+    summary?: boolean
+    authorId?: boolean
+    authorName?: boolean
+    createdAt?: boolean
+  }
+
+  export type QuestionRevisionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "questionId" | "snapshot" | "summary" | "authorId" | "authorName" | "createdAt", ExtArgs["result"]["questionRevision"]>
+  export type QuestionRevisionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    question?: boolean | QuestionDefaultArgs<ExtArgs>
+  }
+  export type QuestionRevisionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    question?: boolean | QuestionDefaultArgs<ExtArgs>
+  }
+  export type QuestionRevisionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    question?: boolean | QuestionDefaultArgs<ExtArgs>
+  }
+
+  export type $QuestionRevisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "QuestionRevision"
+    objects: {
+      question: Prisma.$QuestionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      questionId: string
+      snapshot: string
+      summary: string
+      authorId: string | null
+      authorName: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["questionRevision"]>
+    composites: {}
+  }
+
+  type QuestionRevisionGetPayload<S extends boolean | null | undefined | QuestionRevisionDefaultArgs> = $Result.GetResult<Prisma.$QuestionRevisionPayload, S>
+
+  type QuestionRevisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<QuestionRevisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: QuestionRevisionCountAggregateInputType | true
+    }
+
+  export interface QuestionRevisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['QuestionRevision'], meta: { name: 'QuestionRevision' } }
+    /**
+     * Find zero or one QuestionRevision that matches the filter.
+     * @param {QuestionRevisionFindUniqueArgs} args - Arguments to find a QuestionRevision
+     * @example
+     * // Get one QuestionRevision
+     * const questionRevision = await prisma.questionRevision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends QuestionRevisionFindUniqueArgs>(args: SelectSubset<T, QuestionRevisionFindUniqueArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one QuestionRevision that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {QuestionRevisionFindUniqueOrThrowArgs} args - Arguments to find a QuestionRevision
+     * @example
+     * // Get one QuestionRevision
+     * const questionRevision = await prisma.questionRevision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends QuestionRevisionFindUniqueOrThrowArgs>(args: SelectSubset<T, QuestionRevisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first QuestionRevision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QuestionRevisionFindFirstArgs} args - Arguments to find a QuestionRevision
+     * @example
+     * // Get one QuestionRevision
+     * const questionRevision = await prisma.questionRevision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends QuestionRevisionFindFirstArgs>(args?: SelectSubset<T, QuestionRevisionFindFirstArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first QuestionRevision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QuestionRevisionFindFirstOrThrowArgs} args - Arguments to find a QuestionRevision
+     * @example
+     * // Get one QuestionRevision
+     * const questionRevision = await prisma.questionRevision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends QuestionRevisionFindFirstOrThrowArgs>(args?: SelectSubset<T, QuestionRevisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more QuestionRevisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QuestionRevisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all QuestionRevisions
+     * const questionRevisions = await prisma.questionRevision.findMany()
+     * 
+     * // Get first 10 QuestionRevisions
+     * const questionRevisions = await prisma.questionRevision.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const questionRevisionWithIdOnly = await prisma.questionRevision.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends QuestionRevisionFindManyArgs>(args?: SelectSubset<T, QuestionRevisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a QuestionRevision.
+     * @param {QuestionRevisionCreateArgs} args - Arguments to create a QuestionRevision.
+     * @example
+     * // Create one QuestionRevision
+     * const QuestionRevision = await prisma.questionRevision.create({
+     *   data: {
+     *     // ... data to create a QuestionRevision
+     *   }
+     * })
+     * 
+     */
+    create<T extends QuestionRevisionCreateArgs>(args: SelectSubset<T, QuestionRevisionCreateArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many QuestionRevisions.
+     * @param {QuestionRevisionCreateManyArgs} args - Arguments to create many QuestionRevisions.
+     * @example
+     * // Create many QuestionRevisions
+     * const questionRevision = await prisma.questionRevision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends QuestionRevisionCreateManyArgs>(args?: SelectSubset<T, QuestionRevisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many QuestionRevisions and returns the data saved in the database.
+     * @param {QuestionRevisionCreateManyAndReturnArgs} args - Arguments to create many QuestionRevisions.
+     * @example
+     * // Create many QuestionRevisions
+     * const questionRevision = await prisma.questionRevision.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many QuestionRevisions and only return the `id`
+     * const questionRevisionWithIdOnly = await prisma.questionRevision.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends QuestionRevisionCreateManyAndReturnArgs>(args?: SelectSubset<T, QuestionRevisionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a QuestionRevision.
+     * @param {QuestionRevisionDeleteArgs} args - Arguments to delete one QuestionRevision.
+     * @example
+     * // Delete one QuestionRevision
+     * const QuestionRevision = await prisma.questionRevision.delete({
+     *   where: {
+     *     // ... filter to delete one QuestionRevision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends QuestionRevisionDeleteArgs>(args: SelectSubset<T, QuestionRevisionDeleteArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one QuestionRevision.
+     * @param {QuestionRevisionUpdateArgs} args - Arguments to update one QuestionRevision.
+     * @example
+     * // Update one QuestionRevision
+     * const questionRevision = await prisma.questionRevision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends QuestionRevisionUpdateArgs>(args: SelectSubset<T, QuestionRevisionUpdateArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more QuestionRevisions.
+     * @param {QuestionRevisionDeleteManyArgs} args - Arguments to filter QuestionRevisions to delete.
+     * @example
+     * // Delete a few QuestionRevisions
+     * const { count } = await prisma.questionRevision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends QuestionRevisionDeleteManyArgs>(args?: SelectSubset<T, QuestionRevisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more QuestionRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QuestionRevisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many QuestionRevisions
+     * const questionRevision = await prisma.questionRevision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends QuestionRevisionUpdateManyArgs>(args: SelectSubset<T, QuestionRevisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more QuestionRevisions and returns the data updated in the database.
+     * @param {QuestionRevisionUpdateManyAndReturnArgs} args - Arguments to update many QuestionRevisions.
+     * @example
+     * // Update many QuestionRevisions
+     * const questionRevision = await prisma.questionRevision.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more QuestionRevisions and only return the `id`
+     * const questionRevisionWithIdOnly = await prisma.questionRevision.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends QuestionRevisionUpdateManyAndReturnArgs>(args: SelectSubset<T, QuestionRevisionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one QuestionRevision.
+     * @param {QuestionRevisionUpsertArgs} args - Arguments to update or create a QuestionRevision.
+     * @example
+     * // Update or create a QuestionRevision
+     * const questionRevision = await prisma.questionRevision.upsert({
+     *   create: {
+     *     // ... data to create a QuestionRevision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the QuestionRevision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends QuestionRevisionUpsertArgs>(args: SelectSubset<T, QuestionRevisionUpsertArgs<ExtArgs>>): Prisma__QuestionRevisionClient<$Result.GetResult<Prisma.$QuestionRevisionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of QuestionRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QuestionRevisionCountArgs} args - Arguments to filter QuestionRevisions to count.
+     * @example
+     * // Count the number of QuestionRevisions
+     * const count = await prisma.questionRevision.count({
+     *   where: {
+     *     // ... the filter for the QuestionRevisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends QuestionRevisionCountArgs>(
+      args?: Subset<T, QuestionRevisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], QuestionRevisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a QuestionRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QuestionRevisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends QuestionRevisionAggregateArgs>(args: Subset<T, QuestionRevisionAggregateArgs>): Prisma.PrismaPromise<GetQuestionRevisionAggregateType<T>>
+
+    /**
+     * Group by QuestionRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QuestionRevisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends QuestionRevisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: QuestionRevisionGroupByArgs['orderBy'] }
+        : { orderBy?: QuestionRevisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, QuestionRevisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetQuestionRevisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the QuestionRevision model
+   */
+  readonly fields: QuestionRevisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for QuestionRevision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__QuestionRevisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    question<T extends QuestionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, QuestionDefaultArgs<ExtArgs>>): Prisma__QuestionClient<$Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the QuestionRevision model
+   */
+  interface QuestionRevisionFieldRefs {
+    readonly id: FieldRef<"QuestionRevision", 'String'>
+    readonly questionId: FieldRef<"QuestionRevision", 'String'>
+    readonly snapshot: FieldRef<"QuestionRevision", 'String'>
+    readonly summary: FieldRef<"QuestionRevision", 'String'>
+    readonly authorId: FieldRef<"QuestionRevision", 'String'>
+    readonly authorName: FieldRef<"QuestionRevision", 'String'>
+    readonly createdAt: FieldRef<"QuestionRevision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * QuestionRevision findUnique
+   */
+  export type QuestionRevisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which QuestionRevision to fetch.
+     */
+    where: QuestionRevisionWhereUniqueInput
+  }
+
+  /**
+   * QuestionRevision findUniqueOrThrow
+   */
+  export type QuestionRevisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which QuestionRevision to fetch.
+     */
+    where: QuestionRevisionWhereUniqueInput
+  }
+
+  /**
+   * QuestionRevision findFirst
+   */
+  export type QuestionRevisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which QuestionRevision to fetch.
+     */
+    where?: QuestionRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QuestionRevisions to fetch.
+     */
+    orderBy?: QuestionRevisionOrderByWithRelationInput | QuestionRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for QuestionRevisions.
+     */
+    cursor?: QuestionRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QuestionRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QuestionRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of QuestionRevisions.
+     */
+    distinct?: QuestionRevisionScalarFieldEnum | QuestionRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * QuestionRevision findFirstOrThrow
+   */
+  export type QuestionRevisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which QuestionRevision to fetch.
+     */
+    where?: QuestionRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QuestionRevisions to fetch.
+     */
+    orderBy?: QuestionRevisionOrderByWithRelationInput | QuestionRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for QuestionRevisions.
+     */
+    cursor?: QuestionRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QuestionRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QuestionRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of QuestionRevisions.
+     */
+    distinct?: QuestionRevisionScalarFieldEnum | QuestionRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * QuestionRevision findMany
+   */
+  export type QuestionRevisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which QuestionRevisions to fetch.
+     */
+    where?: QuestionRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QuestionRevisions to fetch.
+     */
+    orderBy?: QuestionRevisionOrderByWithRelationInput | QuestionRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing QuestionRevisions.
+     */
+    cursor?: QuestionRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QuestionRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QuestionRevisions.
+     */
+    skip?: number
+    distinct?: QuestionRevisionScalarFieldEnum | QuestionRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * QuestionRevision create
+   */
+  export type QuestionRevisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a QuestionRevision.
+     */
+    data: XOR<QuestionRevisionCreateInput, QuestionRevisionUncheckedCreateInput>
+  }
+
+  /**
+   * QuestionRevision createMany
+   */
+  export type QuestionRevisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many QuestionRevisions.
+     */
+    data: QuestionRevisionCreateManyInput | QuestionRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * QuestionRevision createManyAndReturn
+   */
+  export type QuestionRevisionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to create many QuestionRevisions.
+     */
+    data: QuestionRevisionCreateManyInput | QuestionRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * QuestionRevision update
+   */
+  export type QuestionRevisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a QuestionRevision.
+     */
+    data: XOR<QuestionRevisionUpdateInput, QuestionRevisionUncheckedUpdateInput>
+    /**
+     * Choose, which QuestionRevision to update.
+     */
+    where: QuestionRevisionWhereUniqueInput
+  }
+
+  /**
+   * QuestionRevision updateMany
+   */
+  export type QuestionRevisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update QuestionRevisions.
+     */
+    data: XOR<QuestionRevisionUpdateManyMutationInput, QuestionRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which QuestionRevisions to update
+     */
+    where?: QuestionRevisionWhereInput
+    /**
+     * Limit how many QuestionRevisions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * QuestionRevision updateManyAndReturn
+   */
+  export type QuestionRevisionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to update QuestionRevisions.
+     */
+    data: XOR<QuestionRevisionUpdateManyMutationInput, QuestionRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which QuestionRevisions to update
+     */
+    where?: QuestionRevisionWhereInput
+    /**
+     * Limit how many QuestionRevisions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * QuestionRevision upsert
+   */
+  export type QuestionRevisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the QuestionRevision to update in case it exists.
+     */
+    where: QuestionRevisionWhereUniqueInput
+    /**
+     * In case the QuestionRevision found by the `where` argument doesn't exist, create a new QuestionRevision with this data.
+     */
+    create: XOR<QuestionRevisionCreateInput, QuestionRevisionUncheckedCreateInput>
+    /**
+     * In case the QuestionRevision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<QuestionRevisionUpdateInput, QuestionRevisionUncheckedUpdateInput>
+  }
+
+  /**
+   * QuestionRevision delete
+   */
+  export type QuestionRevisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
+    /**
+     * Filter which QuestionRevision to delete.
+     */
+    where: QuestionRevisionWhereUniqueInput
+  }
+
+  /**
+   * QuestionRevision deleteMany
+   */
+  export type QuestionRevisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which QuestionRevisions to delete
+     */
+    where?: QuestionRevisionWhereInput
+    /**
+     * Limit how many QuestionRevisions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * QuestionRevision without action
+   */
+  export type QuestionRevisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QuestionRevision
+     */
+    select?: QuestionRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the QuestionRevision
+     */
+    omit?: QuestionRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QuestionRevisionInclude<ExtArgs> | null
   }
 
 
@@ -10696,6 +13284,9 @@ export namespace Prisma {
     reason: string | null
     note: string | null
     createdAt: Date | null
+    status: string | null
+    resolution: string | null
+    resolvedAt: Date | null
   }
 
   export type QuestionReportMaxAggregateOutputType = {
@@ -10705,6 +13296,9 @@ export namespace Prisma {
     reason: string | null
     note: string | null
     createdAt: Date | null
+    status: string | null
+    resolution: string | null
+    resolvedAt: Date | null
   }
 
   export type QuestionReportCountAggregateOutputType = {
@@ -10714,6 +13308,9 @@ export namespace Prisma {
     reason: number
     note: number
     createdAt: number
+    status: number
+    resolution: number
+    resolvedAt: number
     _all: number
   }
 
@@ -10725,6 +13322,9 @@ export namespace Prisma {
     reason?: true
     note?: true
     createdAt?: true
+    status?: true
+    resolution?: true
+    resolvedAt?: true
   }
 
   export type QuestionReportMaxAggregateInputType = {
@@ -10734,6 +13334,9 @@ export namespace Prisma {
     reason?: true
     note?: true
     createdAt?: true
+    status?: true
+    resolution?: true
+    resolvedAt?: true
   }
 
   export type QuestionReportCountAggregateInputType = {
@@ -10743,6 +13346,9 @@ export namespace Prisma {
     reason?: true
     note?: true
     createdAt?: true
+    status?: true
+    resolution?: true
+    resolvedAt?: true
     _all?: true
   }
 
@@ -10825,6 +13431,9 @@ export namespace Prisma {
     reason: string
     note: string | null
     createdAt: Date
+    status: string
+    resolution: string | null
+    resolvedAt: Date | null
     _count: QuestionReportCountAggregateOutputType | null
     _min: QuestionReportMinAggregateOutputType | null
     _max: QuestionReportMaxAggregateOutputType | null
@@ -10851,6 +13460,9 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     createdAt?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["questionReport"]>
@@ -10862,6 +13474,9 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     createdAt?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["questionReport"]>
@@ -10873,6 +13488,9 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     createdAt?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["questionReport"]>
@@ -10884,9 +13502,12 @@ export namespace Prisma {
     reason?: boolean
     note?: boolean
     createdAt?: boolean
+    status?: boolean
+    resolution?: boolean
+    resolvedAt?: boolean
   }
 
-  export type QuestionReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "questionId" | "reason" | "note" | "createdAt", ExtArgs["result"]["questionReport"]>
+  export type QuestionReportOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "questionId" | "reason" | "note" | "createdAt" | "status" | "resolution" | "resolvedAt", ExtArgs["result"]["questionReport"]>
   export type QuestionReportInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     question?: boolean | QuestionDefaultArgs<ExtArgs>
@@ -10913,6 +13534,9 @@ export namespace Prisma {
       reason: string
       note: string | null
       createdAt: Date
+      status: string
+      resolution: string | null
+      resolvedAt: Date | null
     }, ExtArgs["result"]["questionReport"]>
     composites: {}
   }
@@ -11344,6 +13968,9 @@ export namespace Prisma {
     readonly reason: FieldRef<"QuestionReport", 'String'>
     readonly note: FieldRef<"QuestionReport", 'String'>
     readonly createdAt: FieldRef<"QuestionReport", 'DateTime'>
+    readonly status: FieldRef<"QuestionReport", 'String'>
+    readonly resolution: FieldRef<"QuestionReport", 'String'>
+    readonly resolvedAt: FieldRef<"QuestionReport", 'DateTime'>
   }
     
 
@@ -11573,6 +14200,7 @@ export namespace Prisma {
      * The data used to create many QuestionReports.
      */
     data: QuestionReportCreateManyInput | QuestionReportCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -11591,6 +14219,7 @@ export namespace Prisma {
      * The data used to create many QuestionReports.
      */
     data: QuestionReportCreateManyInput | QuestionReportCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -12755,6 +15384,7 @@ export namespace Prisma {
      * The data used to create many Tests.
      */
     data: TestCreateManyInput | TestCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -12773,6 +15403,7 @@ export namespace Prisma {
      * The data used to create many Tests.
      */
     data: TestCreateManyInput | TestCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -13969,6 +16600,7 @@ export namespace Prisma {
      * The data used to create many TestQuestions.
      */
     data: TestQuestionCreateManyInput | TestQuestionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -13987,6 +16619,7 @@ export namespace Prisma {
      * The data used to create many TestQuestions.
      */
     data: TestQuestionCreateManyInput | TestQuestionCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -15106,6 +17739,7 @@ export namespace Prisma {
      * The data used to create many NotebookEntries.
      */
     data: NotebookEntryCreateManyInput | NotebookEntryCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -15124,6 +17758,7 @@ export namespace Prisma {
      * The data used to create many NotebookEntries.
      */
     data: NotebookEntryCreateManyInput | NotebookEntryCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -16185,6 +18820,7 @@ export namespace Prisma {
      * The data used to create many Classrooms.
      */
     data: ClassroomCreateManyInput | ClassroomCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -16203,6 +18839,7 @@ export namespace Prisma {
      * The data used to create many Classrooms.
      */
     data: ClassroomCreateManyInput | ClassroomCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -17284,6 +19921,7 @@ export namespace Prisma {
      * The data used to create many ClassMembers.
      */
     data: ClassMemberCreateManyInput | ClassMemberCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -17302,6 +19940,7 @@ export namespace Prisma {
      * The data used to create many ClassMembers.
      */
     data: ClassMemberCreateManyInput | ClassMemberCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18436,6 +21075,7 @@ export namespace Prisma {
      * The data used to create many Assignments.
      */
     data: AssignmentCreateManyInput | AssignmentCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -18454,6 +21094,7 @@ export namespace Prisma {
      * The data used to create many Assignments.
      */
     data: AssignmentCreateManyInput | AssignmentCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -19569,6 +22210,7 @@ export namespace Prisma {
      * The data used to create many AssignmentQuestions.
      */
     data: AssignmentQuestionCreateManyInput | AssignmentQuestionCreateManyInput[]
+    skipDuplicates?: boolean
   }
 
   /**
@@ -19587,6 +22229,7 @@ export namespace Prisma {
      * The data used to create many AssignmentQuestions.
      */
     data: AssignmentQuestionCreateManyInput | AssignmentQuestionCreateManyInput[]
+    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -19757,6 +22400,9 @@ export namespace Prisma {
    */
 
   export const TransactionIsolationLevel: {
+    ReadUncommitted: 'ReadUncommitted',
+    ReadCommitted: 'ReadCommitted',
+    RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
   };
 
@@ -19846,7 +22492,8 @@ export namespace Prisma {
     subjectId: 'subjectId',
     outcomes: 'outcomes',
     lesson: 'lesson',
-    lessonDraft: 'lessonDraft'
+    lessonDraft: 'lessonDraft',
+    updatedAt: 'updatedAt'
   };
 
   export type TopicScalarFieldEnum = (typeof TopicScalarFieldEnum)[keyof typeof TopicScalarFieldEnum]
@@ -19854,22 +22501,56 @@ export namespace Prisma {
 
   export const QuestionScalarFieldEnum: {
     id: 'id',
+    code: 'code',
     topicId: 'topicId',
+    type: 'type',
+    passageId: 'passageId',
     stem: 'stem',
     options: 'options',
     correctIndex: 'correctIndex',
     solution: 'solution',
+    altSolution: 'altSolution',
     distractors: 'distractors',
     outcome: 'outcome',
     difficulty: 'difficulty',
+    tags: 'tags',
     source: 'source',
+    sourceNote: 'sourceNote',
+    editorNote: 'editorNote',
     stemHash: 'stemHash',
     verified: 'verified',
     disabled: 'disabled',
-    createdAt: 'createdAt'
+    createdById: 'createdById',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
   export type QuestionScalarFieldEnum = (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum]
+
+
+  export const PassageScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    body: 'body',
+    subjectId: 'subjectId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PassageScalarFieldEnum = (typeof PassageScalarFieldEnum)[keyof typeof PassageScalarFieldEnum]
+
+
+  export const QuestionRevisionScalarFieldEnum: {
+    id: 'id',
+    questionId: 'questionId',
+    snapshot: 'snapshot',
+    summary: 'summary',
+    authorId: 'authorId',
+    authorName: 'authorName',
+    createdAt: 'createdAt'
+  };
+
+  export type QuestionRevisionScalarFieldEnum = (typeof QuestionRevisionScalarFieldEnum)[keyof typeof QuestionRevisionScalarFieldEnum]
 
 
   export const QuestionReportScalarFieldEnum: {
@@ -19878,7 +22559,10 @@ export namespace Prisma {
     questionId: 'questionId',
     reason: 'reason',
     note: 'note',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    status: 'status',
+    resolution: 'resolution',
+    resolvedAt: 'resolvedAt'
   };
 
   export type QuestionReportScalarFieldEnum = (typeof QuestionReportScalarFieldEnum)[keyof typeof QuestionReportScalarFieldEnum]
@@ -19986,6 +22670,14 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const QueryMode: {
+    default: 'default',
+    insensitive: 'insensitive'
+  };
+
+  export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
   export const NullsOrder: {
     first: 'first',
     last: 'last'
@@ -20007,6 +22699,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'String[]'
+   */
+  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -20021,6 +22720,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'DateTime[]'
+   */
+  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -20028,9 +22734,23 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
   /**
    * Deep Input Types
@@ -20443,6 +23163,7 @@ export namespace Prisma {
     outcomes?: StringFilter<"Topic"> | string
     lesson?: StringNullableFilter<"Topic"> | string | null
     lessonDraft?: BoolFilter<"Topic"> | boolean
+    updatedAt?: DateTimeFilter<"Topic"> | Date | string
     subject?: XOR<SubjectScalarRelationFilter, SubjectWhereInput>
     questions?: QuestionListRelationFilter
   }
@@ -20456,6 +23177,7 @@ export namespace Prisma {
     outcomes?: SortOrder
     lesson?: SortOrderInput | SortOrder
     lessonDraft?: SortOrder
+    updatedAt?: SortOrder
     subject?: SubjectOrderByWithRelationInput
     questions?: QuestionOrderByRelationAggregateInput
   }
@@ -20473,6 +23195,7 @@ export namespace Prisma {
     outcomes?: StringFilter<"Topic"> | string
     lesson?: StringNullableFilter<"Topic"> | string | null
     lessonDraft?: BoolFilter<"Topic"> | boolean
+    updatedAt?: DateTimeFilter<"Topic"> | Date | string
     subject?: XOR<SubjectScalarRelationFilter, SubjectWhereInput>
     questions?: QuestionListRelationFilter
   }, "id" | "subjectId_slug">
@@ -20486,6 +23209,7 @@ export namespace Prisma {
     outcomes?: SortOrder
     lesson?: SortOrderInput | SortOrder
     lessonDraft?: SortOrder
+    updatedAt?: SortOrder
     _count?: TopicCountOrderByAggregateInput
     _avg?: TopicAvgOrderByAggregateInput
     _max?: TopicMaxOrderByAggregateInput
@@ -20505,6 +23229,7 @@ export namespace Prisma {
     outcomes?: StringWithAggregatesFilter<"Topic"> | string
     lesson?: StringNullableWithAggregatesFilter<"Topic"> | string | null
     lessonDraft?: BoolWithAggregatesFilter<"Topic"> | boolean
+    updatedAt?: DateTimeWithAggregatesFilter<"Topic"> | Date | string
   }
 
   export type QuestionWhereInput = {
@@ -20512,88 +23237,130 @@ export namespace Prisma {
     OR?: QuestionWhereInput[]
     NOT?: QuestionWhereInput | QuestionWhereInput[]
     id?: StringFilter<"Question"> | string
+    code?: StringNullableFilter<"Question"> | string | null
     topicId?: StringFilter<"Question"> | string
+    type?: StringFilter<"Question"> | string
+    passageId?: StringNullableFilter<"Question"> | string | null
     stem?: StringFilter<"Question"> | string
     options?: StringFilter<"Question"> | string
     correctIndex?: IntFilter<"Question"> | number
     solution?: StringFilter<"Question"> | string
+    altSolution?: StringNullableFilter<"Question"> | string | null
     distractors?: StringFilter<"Question"> | string
     outcome?: StringNullableFilter<"Question"> | string | null
     difficulty?: IntFilter<"Question"> | number
+    tags?: StringFilter<"Question"> | string
     source?: StringFilter<"Question"> | string
+    sourceNote?: StringNullableFilter<"Question"> | string | null
+    editorNote?: StringNullableFilter<"Question"> | string | null
     stemHash?: StringFilter<"Question"> | string
     verified?: BoolFilter<"Question"> | boolean
     disabled?: BoolFilter<"Question"> | boolean
+    createdById?: StringNullableFilter<"Question"> | string | null
     createdAt?: DateTimeFilter<"Question"> | Date | string
+    updatedAt?: DateTimeFilter<"Question"> | Date | string
     topic?: XOR<TopicScalarRelationFilter, TopicWhereInput>
+    passage?: XOR<PassageNullableScalarRelationFilter, PassageWhereInput> | null
     testItems?: TestQuestionListRelationFilter
     reports?: QuestionReportListRelationFilter
     notebookEntries?: NotebookEntryListRelationFilter
     assignmentItems?: AssignmentQuestionListRelationFilter
+    revisions?: QuestionRevisionListRelationFilter
   }
 
   export type QuestionOrderByWithRelationInput = {
     id?: SortOrder
+    code?: SortOrderInput | SortOrder
     topicId?: SortOrder
+    type?: SortOrder
+    passageId?: SortOrderInput | SortOrder
     stem?: SortOrder
     options?: SortOrder
     correctIndex?: SortOrder
     solution?: SortOrder
+    altSolution?: SortOrderInput | SortOrder
     distractors?: SortOrder
     outcome?: SortOrderInput | SortOrder
     difficulty?: SortOrder
+    tags?: SortOrder
     source?: SortOrder
+    sourceNote?: SortOrderInput | SortOrder
+    editorNote?: SortOrderInput | SortOrder
     stemHash?: SortOrder
     verified?: SortOrder
     disabled?: SortOrder
+    createdById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     topic?: TopicOrderByWithRelationInput
+    passage?: PassageOrderByWithRelationInput
     testItems?: TestQuestionOrderByRelationAggregateInput
     reports?: QuestionReportOrderByRelationAggregateInput
     notebookEntries?: NotebookEntryOrderByRelationAggregateInput
     assignmentItems?: AssignmentQuestionOrderByRelationAggregateInput
+    revisions?: QuestionRevisionOrderByRelationAggregateInput
   }
 
   export type QuestionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    code?: string
     stemHash?: string
     AND?: QuestionWhereInput | QuestionWhereInput[]
     OR?: QuestionWhereInput[]
     NOT?: QuestionWhereInput | QuestionWhereInput[]
     topicId?: StringFilter<"Question"> | string
+    type?: StringFilter<"Question"> | string
+    passageId?: StringNullableFilter<"Question"> | string | null
     stem?: StringFilter<"Question"> | string
     options?: StringFilter<"Question"> | string
     correctIndex?: IntFilter<"Question"> | number
     solution?: StringFilter<"Question"> | string
+    altSolution?: StringNullableFilter<"Question"> | string | null
     distractors?: StringFilter<"Question"> | string
     outcome?: StringNullableFilter<"Question"> | string | null
     difficulty?: IntFilter<"Question"> | number
+    tags?: StringFilter<"Question"> | string
     source?: StringFilter<"Question"> | string
+    sourceNote?: StringNullableFilter<"Question"> | string | null
+    editorNote?: StringNullableFilter<"Question"> | string | null
     verified?: BoolFilter<"Question"> | boolean
     disabled?: BoolFilter<"Question"> | boolean
+    createdById?: StringNullableFilter<"Question"> | string | null
     createdAt?: DateTimeFilter<"Question"> | Date | string
+    updatedAt?: DateTimeFilter<"Question"> | Date | string
     topic?: XOR<TopicScalarRelationFilter, TopicWhereInput>
+    passage?: XOR<PassageNullableScalarRelationFilter, PassageWhereInput> | null
     testItems?: TestQuestionListRelationFilter
     reports?: QuestionReportListRelationFilter
     notebookEntries?: NotebookEntryListRelationFilter
     assignmentItems?: AssignmentQuestionListRelationFilter
-  }, "id" | "stemHash">
+    revisions?: QuestionRevisionListRelationFilter
+  }, "id" | "code" | "stemHash">
 
   export type QuestionOrderByWithAggregationInput = {
     id?: SortOrder
+    code?: SortOrderInput | SortOrder
     topicId?: SortOrder
+    type?: SortOrder
+    passageId?: SortOrderInput | SortOrder
     stem?: SortOrder
     options?: SortOrder
     correctIndex?: SortOrder
     solution?: SortOrder
+    altSolution?: SortOrderInput | SortOrder
     distractors?: SortOrder
     outcome?: SortOrderInput | SortOrder
     difficulty?: SortOrder
+    tags?: SortOrder
     source?: SortOrder
+    sourceNote?: SortOrderInput | SortOrder
+    editorNote?: SortOrderInput | SortOrder
     stemHash?: SortOrder
     verified?: SortOrder
     disabled?: SortOrder
+    createdById?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
     _count?: QuestionCountOrderByAggregateInput
     _avg?: QuestionAvgOrderByAggregateInput
     _max?: QuestionMaxOrderByAggregateInput
@@ -20606,19 +23373,153 @@ export namespace Prisma {
     OR?: QuestionScalarWhereWithAggregatesInput[]
     NOT?: QuestionScalarWhereWithAggregatesInput | QuestionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Question"> | string
+    code?: StringNullableWithAggregatesFilter<"Question"> | string | null
     topicId?: StringWithAggregatesFilter<"Question"> | string
+    type?: StringWithAggregatesFilter<"Question"> | string
+    passageId?: StringNullableWithAggregatesFilter<"Question"> | string | null
     stem?: StringWithAggregatesFilter<"Question"> | string
     options?: StringWithAggregatesFilter<"Question"> | string
     correctIndex?: IntWithAggregatesFilter<"Question"> | number
     solution?: StringWithAggregatesFilter<"Question"> | string
+    altSolution?: StringNullableWithAggregatesFilter<"Question"> | string | null
     distractors?: StringWithAggregatesFilter<"Question"> | string
     outcome?: StringNullableWithAggregatesFilter<"Question"> | string | null
     difficulty?: IntWithAggregatesFilter<"Question"> | number
+    tags?: StringWithAggregatesFilter<"Question"> | string
     source?: StringWithAggregatesFilter<"Question"> | string
+    sourceNote?: StringNullableWithAggregatesFilter<"Question"> | string | null
+    editorNote?: StringNullableWithAggregatesFilter<"Question"> | string | null
     stemHash?: StringWithAggregatesFilter<"Question"> | string
     verified?: BoolWithAggregatesFilter<"Question"> | boolean
     disabled?: BoolWithAggregatesFilter<"Question"> | boolean
+    createdById?: StringNullableWithAggregatesFilter<"Question"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Question"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Question"> | Date | string
+  }
+
+  export type PassageWhereInput = {
+    AND?: PassageWhereInput | PassageWhereInput[]
+    OR?: PassageWhereInput[]
+    NOT?: PassageWhereInput | PassageWhereInput[]
+    id?: StringFilter<"Passage"> | string
+    title?: StringFilter<"Passage"> | string
+    body?: StringFilter<"Passage"> | string
+    subjectId?: StringNullableFilter<"Passage"> | string | null
+    createdAt?: DateTimeFilter<"Passage"> | Date | string
+    updatedAt?: DateTimeFilter<"Passage"> | Date | string
+    questions?: QuestionListRelationFilter
+  }
+
+  export type PassageOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    subjectId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    questions?: QuestionOrderByRelationAggregateInput
+  }
+
+  export type PassageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PassageWhereInput | PassageWhereInput[]
+    OR?: PassageWhereInput[]
+    NOT?: PassageWhereInput | PassageWhereInput[]
+    title?: StringFilter<"Passage"> | string
+    body?: StringFilter<"Passage"> | string
+    subjectId?: StringNullableFilter<"Passage"> | string | null
+    createdAt?: DateTimeFilter<"Passage"> | Date | string
+    updatedAt?: DateTimeFilter<"Passage"> | Date | string
+    questions?: QuestionListRelationFilter
+  }, "id">
+
+  export type PassageOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    subjectId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PassageCountOrderByAggregateInput
+    _max?: PassageMaxOrderByAggregateInput
+    _min?: PassageMinOrderByAggregateInput
+  }
+
+  export type PassageScalarWhereWithAggregatesInput = {
+    AND?: PassageScalarWhereWithAggregatesInput | PassageScalarWhereWithAggregatesInput[]
+    OR?: PassageScalarWhereWithAggregatesInput[]
+    NOT?: PassageScalarWhereWithAggregatesInput | PassageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Passage"> | string
+    title?: StringWithAggregatesFilter<"Passage"> | string
+    body?: StringWithAggregatesFilter<"Passage"> | string
+    subjectId?: StringNullableWithAggregatesFilter<"Passage"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Passage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Passage"> | Date | string
+  }
+
+  export type QuestionRevisionWhereInput = {
+    AND?: QuestionRevisionWhereInput | QuestionRevisionWhereInput[]
+    OR?: QuestionRevisionWhereInput[]
+    NOT?: QuestionRevisionWhereInput | QuestionRevisionWhereInput[]
+    id?: StringFilter<"QuestionRevision"> | string
+    questionId?: StringFilter<"QuestionRevision"> | string
+    snapshot?: StringFilter<"QuestionRevision"> | string
+    summary?: StringFilter<"QuestionRevision"> | string
+    authorId?: StringNullableFilter<"QuestionRevision"> | string | null
+    authorName?: StringNullableFilter<"QuestionRevision"> | string | null
+    createdAt?: DateTimeFilter<"QuestionRevision"> | Date | string
+    question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
+  }
+
+  export type QuestionRevisionOrderByWithRelationInput = {
+    id?: SortOrder
+    questionId?: SortOrder
+    snapshot?: SortOrder
+    summary?: SortOrder
+    authorId?: SortOrderInput | SortOrder
+    authorName?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    question?: QuestionOrderByWithRelationInput
+  }
+
+  export type QuestionRevisionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: QuestionRevisionWhereInput | QuestionRevisionWhereInput[]
+    OR?: QuestionRevisionWhereInput[]
+    NOT?: QuestionRevisionWhereInput | QuestionRevisionWhereInput[]
+    questionId?: StringFilter<"QuestionRevision"> | string
+    snapshot?: StringFilter<"QuestionRevision"> | string
+    summary?: StringFilter<"QuestionRevision"> | string
+    authorId?: StringNullableFilter<"QuestionRevision"> | string | null
+    authorName?: StringNullableFilter<"QuestionRevision"> | string | null
+    createdAt?: DateTimeFilter<"QuestionRevision"> | Date | string
+    question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
+  }, "id">
+
+  export type QuestionRevisionOrderByWithAggregationInput = {
+    id?: SortOrder
+    questionId?: SortOrder
+    snapshot?: SortOrder
+    summary?: SortOrder
+    authorId?: SortOrderInput | SortOrder
+    authorName?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: QuestionRevisionCountOrderByAggregateInput
+    _max?: QuestionRevisionMaxOrderByAggregateInput
+    _min?: QuestionRevisionMinOrderByAggregateInput
+  }
+
+  export type QuestionRevisionScalarWhereWithAggregatesInput = {
+    AND?: QuestionRevisionScalarWhereWithAggregatesInput | QuestionRevisionScalarWhereWithAggregatesInput[]
+    OR?: QuestionRevisionScalarWhereWithAggregatesInput[]
+    NOT?: QuestionRevisionScalarWhereWithAggregatesInput | QuestionRevisionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"QuestionRevision"> | string
+    questionId?: StringWithAggregatesFilter<"QuestionRevision"> | string
+    snapshot?: StringWithAggregatesFilter<"QuestionRevision"> | string
+    summary?: StringWithAggregatesFilter<"QuestionRevision"> | string
+    authorId?: StringNullableWithAggregatesFilter<"QuestionRevision"> | string | null
+    authorName?: StringNullableWithAggregatesFilter<"QuestionRevision"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"QuestionRevision"> | Date | string
   }
 
   export type QuestionReportWhereInput = {
@@ -20631,6 +23532,9 @@ export namespace Prisma {
     reason?: StringFilter<"QuestionReport"> | string
     note?: StringNullableFilter<"QuestionReport"> | string | null
     createdAt?: DateTimeFilter<"QuestionReport"> | Date | string
+    status?: StringFilter<"QuestionReport"> | string
+    resolution?: StringNullableFilter<"QuestionReport"> | string | null
+    resolvedAt?: DateTimeNullableFilter<"QuestionReport"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
   }
@@ -20642,6 +23546,9 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
     question?: QuestionOrderByWithRelationInput
   }
@@ -20657,6 +23564,9 @@ export namespace Prisma {
     reason?: StringFilter<"QuestionReport"> | string
     note?: StringNullableFilter<"QuestionReport"> | string | null
     createdAt?: DateTimeFilter<"QuestionReport"> | Date | string
+    status?: StringFilter<"QuestionReport"> | string
+    resolution?: StringNullableFilter<"QuestionReport"> | string | null
+    resolvedAt?: DateTimeNullableFilter<"QuestionReport"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     question?: XOR<QuestionScalarRelationFilter, QuestionWhereInput>
   }, "id" | "userId_questionId">
@@ -20668,6 +23578,9 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrderInput | SortOrder
     createdAt?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrderInput | SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
     _count?: QuestionReportCountOrderByAggregateInput
     _max?: QuestionReportMaxOrderByAggregateInput
     _min?: QuestionReportMinOrderByAggregateInput
@@ -20683,6 +23596,9 @@ export namespace Prisma {
     reason?: StringWithAggregatesFilter<"QuestionReport"> | string
     note?: StringNullableWithAggregatesFilter<"QuestionReport"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"QuestionReport"> | Date | string
+    status?: StringWithAggregatesFilter<"QuestionReport"> | string
+    resolution?: StringNullableWithAggregatesFilter<"QuestionReport"> | string | null
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"QuestionReport"> | Date | string | null
   }
 
   export type TestWhereInput = {
@@ -21657,6 +24573,7 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
     subject: SubjectCreateNestedOneWithoutTopicsInput
     questions?: QuestionCreateNestedManyWithoutTopicInput
   }
@@ -21670,6 +24587,7 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
     questions?: QuestionUncheckedCreateNestedManyWithoutTopicInput
   }
 
@@ -21681,6 +24599,7 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     subject?: SubjectUpdateOneRequiredWithoutTopicsNestedInput
     questions?: QuestionUpdateManyWithoutTopicNestedInput
   }
@@ -21694,6 +24613,7 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: QuestionUncheckedUpdateManyWithoutTopicNestedInput
   }
 
@@ -21706,6 +24626,7 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
   }
 
   export type TopicUpdateManyMutationInput = {
@@ -21716,6 +24637,7 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TopicUncheckedUpdateManyInput = {
@@ -21727,139 +24649,342 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type QuestionCreateInput = {
     id?: string
+    code?: string | null
+    type?: string
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     topic: TopicCreateNestedOneWithoutQuestionsInput
+    passage?: PassageCreateNestedOneWithoutQuestionsInput
     testItems?: TestQuestionCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUncheckedCreateInput = {
     id?: string
+    code?: string | null
     topicId: string
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     testItems?: TestQuestionUncheckedCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportUncheckedCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryUncheckedCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     topic?: TopicUpdateOneRequiredWithoutQuestionsNestedInput
+    passage?: PassageUpdateOneWithoutQuestionsNestedInput
     testItems?: TestQuestionUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
     topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     testItems?: TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUncheckedUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUncheckedUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionCreateManyInput = {
     id?: string
+    code?: string | null
     topicId: string
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type QuestionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type QuestionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
     topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PassageCreateInput = {
+    id?: string
+    title: string
+    body: string
+    subjectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    questions?: QuestionCreateNestedManyWithoutPassageInput
+  }
+
+  export type PassageUncheckedCreateInput = {
+    id?: string
+    title: string
+    body: string
+    subjectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    questions?: QuestionUncheckedCreateNestedManyWithoutPassageInput
+  }
+
+  export type PassageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    questions?: QuestionUpdateManyWithoutPassageNestedInput
+  }
+
+  export type PassageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    questions?: QuestionUncheckedUpdateManyWithoutPassageNestedInput
+  }
+
+  export type PassageCreateManyInput = {
+    id?: string
+    title: string
+    body: string
+    subjectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PassageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PassageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type QuestionRevisionCreateInput = {
+    id?: string
+    snapshot: string
+    summary: string
+    authorId?: string | null
+    authorName?: string | null
+    createdAt?: Date | string
+    question: QuestionCreateNestedOneWithoutRevisionsInput
+  }
+
+  export type QuestionRevisionUncheckedCreateInput = {
+    id?: string
+    questionId: string
+    snapshot: string
+    summary: string
+    authorId?: string | null
+    authorName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type QuestionRevisionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    snapshot?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    question?: QuestionUpdateOneRequiredWithoutRevisionsNestedInput
+  }
+
+  export type QuestionRevisionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    questionId?: StringFieldUpdateOperationsInput | string
+    snapshot?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type QuestionRevisionCreateManyInput = {
+    id?: string
+    questionId: string
+    snapshot: string
+    summary: string
+    authorId?: string | null
+    authorName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type QuestionRevisionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    snapshot?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type QuestionRevisionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    questionId?: StringFieldUpdateOperationsInput | string
+    snapshot?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -21868,6 +24993,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
     user: UserCreateNestedOneWithoutReportsInput
     question: QuestionCreateNestedOneWithoutReportsInput
   }
@@ -21879,6 +25007,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
   }
 
   export type QuestionReportUpdateInput = {
@@ -21886,6 +25017,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user?: UserUpdateOneRequiredWithoutReportsNestedInput
     question?: QuestionUpdateOneRequiredWithoutReportsNestedInput
   }
@@ -21897,6 +25031,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type QuestionReportCreateManyInput = {
@@ -21906,6 +25043,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
   }
 
   export type QuestionReportUpdateManyMutationInput = {
@@ -21913,6 +25053,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type QuestionReportUncheckedUpdateManyInput = {
@@ -21922,6 +25065,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type TestCreateInput = {
@@ -22445,8 +25591,8 @@ export namespace Prisma {
 
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -22454,6 +25600,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
@@ -22464,8 +25611,8 @@ export namespace Prisma {
 
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -22473,13 +25620,14 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -22489,8 +25637,8 @@ export namespace Prisma {
 
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -22500,8 +25648,8 @@ export namespace Prisma {
 
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -22643,8 +25791,8 @@ export namespace Prisma {
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -22652,6 +25800,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -22668,8 +25817,8 @@ export namespace Prisma {
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -22677,6 +25826,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -22685,8 +25835,8 @@ export namespace Prisma {
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -22699,8 +25849,8 @@ export namespace Prisma {
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -22715,8 +25865,8 @@ export namespace Prisma {
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -22769,8 +25919,8 @@ export namespace Prisma {
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -22828,8 +25978,8 @@ export namespace Prisma {
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -22941,6 +26091,7 @@ export namespace Prisma {
     outcomes?: SortOrder
     lesson?: SortOrder
     lessonDraft?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type TopicAvgOrderByAggregateInput = {
@@ -22956,6 +26107,7 @@ export namespace Prisma {
     outcomes?: SortOrder
     lesson?: SortOrder
     lessonDraft?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type TopicMinOrderByAggregateInput = {
@@ -22967,6 +26119,7 @@ export namespace Prisma {
     outcomes?: SortOrder
     lesson?: SortOrder
     lessonDraft?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type TopicSumOrderByAggregateInput = {
@@ -22976,6 +26129,11 @@ export namespace Prisma {
   export type TopicScalarRelationFilter = {
     is?: TopicWhereInput
     isNot?: TopicWhereInput
+  }
+
+  export type PassageNullableScalarRelationFilter = {
+    is?: PassageWhereInput | null
+    isNot?: PassageWhereInput | null
   }
 
   export type TestQuestionListRelationFilter = {
@@ -22990,6 +26148,12 @@ export namespace Prisma {
     none?: AssignmentQuestionWhereInput
   }
 
+  export type QuestionRevisionListRelationFilter = {
+    every?: QuestionRevisionWhereInput
+    some?: QuestionRevisionWhereInput
+    none?: QuestionRevisionWhereInput
+  }
+
   export type TestQuestionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -22998,21 +26162,34 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type QuestionRevisionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type QuestionCountOrderByAggregateInput = {
     id?: SortOrder
+    code?: SortOrder
     topicId?: SortOrder
+    type?: SortOrder
+    passageId?: SortOrder
     stem?: SortOrder
     options?: SortOrder
     correctIndex?: SortOrder
     solution?: SortOrder
+    altSolution?: SortOrder
     distractors?: SortOrder
     outcome?: SortOrder
     difficulty?: SortOrder
+    tags?: SortOrder
     source?: SortOrder
+    sourceNote?: SortOrder
+    editorNote?: SortOrder
     stemHash?: SortOrder
     verified?: SortOrder
     disabled?: SortOrder
+    createdById?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type QuestionAvgOrderByAggregateInput = {
@@ -23022,36 +26199,54 @@ export namespace Prisma {
 
   export type QuestionMaxOrderByAggregateInput = {
     id?: SortOrder
+    code?: SortOrder
     topicId?: SortOrder
+    type?: SortOrder
+    passageId?: SortOrder
     stem?: SortOrder
     options?: SortOrder
     correctIndex?: SortOrder
     solution?: SortOrder
+    altSolution?: SortOrder
     distractors?: SortOrder
     outcome?: SortOrder
     difficulty?: SortOrder
+    tags?: SortOrder
     source?: SortOrder
+    sourceNote?: SortOrder
+    editorNote?: SortOrder
     stemHash?: SortOrder
     verified?: SortOrder
     disabled?: SortOrder
+    createdById?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type QuestionMinOrderByAggregateInput = {
     id?: SortOrder
+    code?: SortOrder
     topicId?: SortOrder
+    type?: SortOrder
+    passageId?: SortOrder
     stem?: SortOrder
     options?: SortOrder
     correctIndex?: SortOrder
     solution?: SortOrder
+    altSolution?: SortOrder
     distractors?: SortOrder
     outcome?: SortOrder
     difficulty?: SortOrder
+    tags?: SortOrder
     source?: SortOrder
+    sourceNote?: SortOrder
+    editorNote?: SortOrder
     stemHash?: SortOrder
     verified?: SortOrder
     disabled?: SortOrder
+    createdById?: SortOrder
     createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type QuestionSumOrderByAggregateInput = {
@@ -23059,9 +26254,66 @@ export namespace Prisma {
     difficulty?: SortOrder
   }
 
+  export type PassageCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    subjectId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PassageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    subjectId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PassageMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    subjectId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type QuestionScalarRelationFilter = {
     is?: QuestionWhereInput
     isNot?: QuestionWhereInput
+  }
+
+  export type QuestionRevisionCountOrderByAggregateInput = {
+    id?: SortOrder
+    questionId?: SortOrder
+    snapshot?: SortOrder
+    summary?: SortOrder
+    authorId?: SortOrder
+    authorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type QuestionRevisionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    questionId?: SortOrder
+    snapshot?: SortOrder
+    summary?: SortOrder
+    authorId?: SortOrder
+    authorName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type QuestionRevisionMinOrderByAggregateInput = {
+    id?: SortOrder
+    questionId?: SortOrder
+    snapshot?: SortOrder
+    summary?: SortOrder
+    authorId?: SortOrder
+    authorName?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type QuestionReportUserIdQuestionIdCompoundUniqueInput = {
@@ -23076,6 +26328,9 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrder
     createdAt?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrder
+    resolvedAt?: SortOrder
   }
 
   export type QuestionReportMaxOrderByAggregateInput = {
@@ -23085,6 +26340,9 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrder
     createdAt?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrder
+    resolvedAt?: SortOrder
   }
 
   export type QuestionReportMinOrderByAggregateInput = {
@@ -23094,6 +26352,9 @@ export namespace Prisma {
     reason?: SortOrder
     note?: SortOrder
     createdAt?: SortOrder
+    status?: SortOrder
+    resolution?: SortOrder
+    resolvedAt?: SortOrder
   }
 
   export type AssignmentNullableScalarRelationFilter = {
@@ -23884,6 +27145,12 @@ export namespace Prisma {
     connect?: TopicWhereUniqueInput
   }
 
+  export type PassageCreateNestedOneWithoutQuestionsInput = {
+    create?: XOR<PassageCreateWithoutQuestionsInput, PassageUncheckedCreateWithoutQuestionsInput>
+    connectOrCreate?: PassageCreateOrConnectWithoutQuestionsInput
+    connect?: PassageWhereUniqueInput
+  }
+
   export type TestQuestionCreateNestedManyWithoutQuestionInput = {
     create?: XOR<TestQuestionCreateWithoutQuestionInput, TestQuestionUncheckedCreateWithoutQuestionInput> | TestQuestionCreateWithoutQuestionInput[] | TestQuestionUncheckedCreateWithoutQuestionInput[]
     connectOrCreate?: TestQuestionCreateOrConnectWithoutQuestionInput | TestQuestionCreateOrConnectWithoutQuestionInput[]
@@ -23910,6 +27177,13 @@ export namespace Prisma {
     connectOrCreate?: AssignmentQuestionCreateOrConnectWithoutQuestionInput | AssignmentQuestionCreateOrConnectWithoutQuestionInput[]
     createMany?: AssignmentQuestionCreateManyQuestionInputEnvelope
     connect?: AssignmentQuestionWhereUniqueInput | AssignmentQuestionWhereUniqueInput[]
+  }
+
+  export type QuestionRevisionCreateNestedManyWithoutQuestionInput = {
+    create?: XOR<QuestionRevisionCreateWithoutQuestionInput, QuestionRevisionUncheckedCreateWithoutQuestionInput> | QuestionRevisionCreateWithoutQuestionInput[] | QuestionRevisionUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: QuestionRevisionCreateOrConnectWithoutQuestionInput | QuestionRevisionCreateOrConnectWithoutQuestionInput[]
+    createMany?: QuestionRevisionCreateManyQuestionInputEnvelope
+    connect?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
   }
 
   export type TestQuestionUncheckedCreateNestedManyWithoutQuestionInput = {
@@ -23940,12 +27214,29 @@ export namespace Prisma {
     connect?: AssignmentQuestionWhereUniqueInput | AssignmentQuestionWhereUniqueInput[]
   }
 
+  export type QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput = {
+    create?: XOR<QuestionRevisionCreateWithoutQuestionInput, QuestionRevisionUncheckedCreateWithoutQuestionInput> | QuestionRevisionCreateWithoutQuestionInput[] | QuestionRevisionUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: QuestionRevisionCreateOrConnectWithoutQuestionInput | QuestionRevisionCreateOrConnectWithoutQuestionInput[]
+    createMany?: QuestionRevisionCreateManyQuestionInputEnvelope
+    connect?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+  }
+
   export type TopicUpdateOneRequiredWithoutQuestionsNestedInput = {
     create?: XOR<TopicCreateWithoutQuestionsInput, TopicUncheckedCreateWithoutQuestionsInput>
     connectOrCreate?: TopicCreateOrConnectWithoutQuestionsInput
     upsert?: TopicUpsertWithoutQuestionsInput
     connect?: TopicWhereUniqueInput
     update?: XOR<XOR<TopicUpdateToOneWithWhereWithoutQuestionsInput, TopicUpdateWithoutQuestionsInput>, TopicUncheckedUpdateWithoutQuestionsInput>
+  }
+
+  export type PassageUpdateOneWithoutQuestionsNestedInput = {
+    create?: XOR<PassageCreateWithoutQuestionsInput, PassageUncheckedCreateWithoutQuestionsInput>
+    connectOrCreate?: PassageCreateOrConnectWithoutQuestionsInput
+    upsert?: PassageUpsertWithoutQuestionsInput
+    disconnect?: PassageWhereInput | boolean
+    delete?: PassageWhereInput | boolean
+    connect?: PassageWhereUniqueInput
+    update?: XOR<XOR<PassageUpdateToOneWithWhereWithoutQuestionsInput, PassageUpdateWithoutQuestionsInput>, PassageUncheckedUpdateWithoutQuestionsInput>
   }
 
   export type TestQuestionUpdateManyWithoutQuestionNestedInput = {
@@ -24004,6 +27295,20 @@ export namespace Prisma {
     deleteMany?: AssignmentQuestionScalarWhereInput | AssignmentQuestionScalarWhereInput[]
   }
 
+  export type QuestionRevisionUpdateManyWithoutQuestionNestedInput = {
+    create?: XOR<QuestionRevisionCreateWithoutQuestionInput, QuestionRevisionUncheckedCreateWithoutQuestionInput> | QuestionRevisionCreateWithoutQuestionInput[] | QuestionRevisionUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: QuestionRevisionCreateOrConnectWithoutQuestionInput | QuestionRevisionCreateOrConnectWithoutQuestionInput[]
+    upsert?: QuestionRevisionUpsertWithWhereUniqueWithoutQuestionInput | QuestionRevisionUpsertWithWhereUniqueWithoutQuestionInput[]
+    createMany?: QuestionRevisionCreateManyQuestionInputEnvelope
+    set?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    disconnect?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    delete?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    connect?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    update?: QuestionRevisionUpdateWithWhereUniqueWithoutQuestionInput | QuestionRevisionUpdateWithWhereUniqueWithoutQuestionInput[]
+    updateMany?: QuestionRevisionUpdateManyWithWhereWithoutQuestionInput | QuestionRevisionUpdateManyWithWhereWithoutQuestionInput[]
+    deleteMany?: QuestionRevisionScalarWhereInput | QuestionRevisionScalarWhereInput[]
+  }
+
   export type TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput = {
     create?: XOR<TestQuestionCreateWithoutQuestionInput, TestQuestionUncheckedCreateWithoutQuestionInput> | TestQuestionCreateWithoutQuestionInput[] | TestQuestionUncheckedCreateWithoutQuestionInput[]
     connectOrCreate?: TestQuestionCreateOrConnectWithoutQuestionInput | TestQuestionCreateOrConnectWithoutQuestionInput[]
@@ -24058,6 +27363,76 @@ export namespace Prisma {
     update?: AssignmentQuestionUpdateWithWhereUniqueWithoutQuestionInput | AssignmentQuestionUpdateWithWhereUniqueWithoutQuestionInput[]
     updateMany?: AssignmentQuestionUpdateManyWithWhereWithoutQuestionInput | AssignmentQuestionUpdateManyWithWhereWithoutQuestionInput[]
     deleteMany?: AssignmentQuestionScalarWhereInput | AssignmentQuestionScalarWhereInput[]
+  }
+
+  export type QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput = {
+    create?: XOR<QuestionRevisionCreateWithoutQuestionInput, QuestionRevisionUncheckedCreateWithoutQuestionInput> | QuestionRevisionCreateWithoutQuestionInput[] | QuestionRevisionUncheckedCreateWithoutQuestionInput[]
+    connectOrCreate?: QuestionRevisionCreateOrConnectWithoutQuestionInput | QuestionRevisionCreateOrConnectWithoutQuestionInput[]
+    upsert?: QuestionRevisionUpsertWithWhereUniqueWithoutQuestionInput | QuestionRevisionUpsertWithWhereUniqueWithoutQuestionInput[]
+    createMany?: QuestionRevisionCreateManyQuestionInputEnvelope
+    set?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    disconnect?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    delete?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    connect?: QuestionRevisionWhereUniqueInput | QuestionRevisionWhereUniqueInput[]
+    update?: QuestionRevisionUpdateWithWhereUniqueWithoutQuestionInput | QuestionRevisionUpdateWithWhereUniqueWithoutQuestionInput[]
+    updateMany?: QuestionRevisionUpdateManyWithWhereWithoutQuestionInput | QuestionRevisionUpdateManyWithWhereWithoutQuestionInput[]
+    deleteMany?: QuestionRevisionScalarWhereInput | QuestionRevisionScalarWhereInput[]
+  }
+
+  export type QuestionCreateNestedManyWithoutPassageInput = {
+    create?: XOR<QuestionCreateWithoutPassageInput, QuestionUncheckedCreateWithoutPassageInput> | QuestionCreateWithoutPassageInput[] | QuestionUncheckedCreateWithoutPassageInput[]
+    connectOrCreate?: QuestionCreateOrConnectWithoutPassageInput | QuestionCreateOrConnectWithoutPassageInput[]
+    createMany?: QuestionCreateManyPassageInputEnvelope
+    connect?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+  }
+
+  export type QuestionUncheckedCreateNestedManyWithoutPassageInput = {
+    create?: XOR<QuestionCreateWithoutPassageInput, QuestionUncheckedCreateWithoutPassageInput> | QuestionCreateWithoutPassageInput[] | QuestionUncheckedCreateWithoutPassageInput[]
+    connectOrCreate?: QuestionCreateOrConnectWithoutPassageInput | QuestionCreateOrConnectWithoutPassageInput[]
+    createMany?: QuestionCreateManyPassageInputEnvelope
+    connect?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+  }
+
+  export type QuestionUpdateManyWithoutPassageNestedInput = {
+    create?: XOR<QuestionCreateWithoutPassageInput, QuestionUncheckedCreateWithoutPassageInput> | QuestionCreateWithoutPassageInput[] | QuestionUncheckedCreateWithoutPassageInput[]
+    connectOrCreate?: QuestionCreateOrConnectWithoutPassageInput | QuestionCreateOrConnectWithoutPassageInput[]
+    upsert?: QuestionUpsertWithWhereUniqueWithoutPassageInput | QuestionUpsertWithWhereUniqueWithoutPassageInput[]
+    createMany?: QuestionCreateManyPassageInputEnvelope
+    set?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    disconnect?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    delete?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    connect?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    update?: QuestionUpdateWithWhereUniqueWithoutPassageInput | QuestionUpdateWithWhereUniqueWithoutPassageInput[]
+    updateMany?: QuestionUpdateManyWithWhereWithoutPassageInput | QuestionUpdateManyWithWhereWithoutPassageInput[]
+    deleteMany?: QuestionScalarWhereInput | QuestionScalarWhereInput[]
+  }
+
+  export type QuestionUncheckedUpdateManyWithoutPassageNestedInput = {
+    create?: XOR<QuestionCreateWithoutPassageInput, QuestionUncheckedCreateWithoutPassageInput> | QuestionCreateWithoutPassageInput[] | QuestionUncheckedCreateWithoutPassageInput[]
+    connectOrCreate?: QuestionCreateOrConnectWithoutPassageInput | QuestionCreateOrConnectWithoutPassageInput[]
+    upsert?: QuestionUpsertWithWhereUniqueWithoutPassageInput | QuestionUpsertWithWhereUniqueWithoutPassageInput[]
+    createMany?: QuestionCreateManyPassageInputEnvelope
+    set?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    disconnect?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    delete?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    connect?: QuestionWhereUniqueInput | QuestionWhereUniqueInput[]
+    update?: QuestionUpdateWithWhereUniqueWithoutPassageInput | QuestionUpdateWithWhereUniqueWithoutPassageInput[]
+    updateMany?: QuestionUpdateManyWithWhereWithoutPassageInput | QuestionUpdateManyWithWhereWithoutPassageInput[]
+    deleteMany?: QuestionScalarWhereInput | QuestionScalarWhereInput[]
+  }
+
+  export type QuestionCreateNestedOneWithoutRevisionsInput = {
+    create?: XOR<QuestionCreateWithoutRevisionsInput, QuestionUncheckedCreateWithoutRevisionsInput>
+    connectOrCreate?: QuestionCreateOrConnectWithoutRevisionsInput
+    connect?: QuestionWhereUniqueInput
+  }
+
+  export type QuestionUpdateOneRequiredWithoutRevisionsNestedInput = {
+    create?: XOR<QuestionCreateWithoutRevisionsInput, QuestionUncheckedCreateWithoutRevisionsInput>
+    connectOrCreate?: QuestionCreateOrConnectWithoutRevisionsInput
+    upsert?: QuestionUpsertWithoutRevisionsInput
+    connect?: QuestionWhereUniqueInput
+    update?: XOR<XOR<QuestionUpdateToOneWithWhereWithoutRevisionsInput, QuestionUpdateWithoutRevisionsInput>, QuestionUncheckedUpdateWithoutRevisionsInput>
   }
 
   export type UserCreateNestedOneWithoutReportsInput = {
@@ -24474,8 +27849,8 @@ export namespace Prisma {
 
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -24493,8 +27868,8 @@ export namespace Prisma {
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -24507,8 +27882,8 @@ export namespace Prisma {
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -24518,8 +27893,8 @@ export namespace Prisma {
 
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -24529,8 +27904,8 @@ export namespace Prisma {
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -24540,8 +27915,8 @@ export namespace Prisma {
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[]
-    notIn?: string[]
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -24565,8 +27940,8 @@ export namespace Prisma {
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -24582,8 +27957,8 @@ export namespace Prisma {
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[]
-    notIn?: Date[] | string[]
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -24596,8 +27971,8 @@ export namespace Prisma {
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -24612,8 +27987,8 @@ export namespace Prisma {
 
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[]
-    notIn?: number[]
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -24623,8 +27998,8 @@ export namespace Prisma {
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -24639,8 +28014,8 @@ export namespace Prisma {
 
   export type NestedFloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | null
-    notIn?: number[] | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -24650,8 +28025,8 @@ export namespace Prisma {
 
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -24661,8 +28036,8 @@ export namespace Prisma {
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | null
-    notIn?: Date[] | string[] | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -24713,6 +28088,7 @@ export namespace Prisma {
 
   export type SessionCreateManyUserInputEnvelope = {
     data: SessionCreateManyUserInput | SessionCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type AccountCreateWithoutUserInput = {
@@ -24752,6 +28128,7 @@ export namespace Prisma {
 
   export type AccountCreateManyUserInputEnvelope = {
     data: AccountCreateManyUserInput | AccountCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type TestCreateWithoutUserInput = {
@@ -24789,6 +28166,7 @@ export namespace Prisma {
 
   export type TestCreateManyUserInputEnvelope = {
     data: TestCreateManyUserInput | TestCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type QuestionReportCreateWithoutUserInput = {
@@ -24796,6 +28174,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
     question: QuestionCreateNestedOneWithoutReportsInput
   }
 
@@ -24805,6 +28186,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
   }
 
   export type QuestionReportCreateOrConnectWithoutUserInput = {
@@ -24814,6 +28198,7 @@ export namespace Prisma {
 
   export type QuestionReportCreateManyUserInputEnvelope = {
     data: QuestionReportCreateManyUserInput | QuestionReportCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type NotebookEntryCreateWithoutUserInput = {
@@ -24843,6 +28228,7 @@ export namespace Prisma {
 
   export type NotebookEntryCreateManyUserInputEnvelope = {
     data: NotebookEntryCreateManyUserInput | NotebookEntryCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type ClassroomCreateWithoutTeacherInput = {
@@ -24872,6 +28258,7 @@ export namespace Prisma {
 
   export type ClassroomCreateManyTeacherInputEnvelope = {
     data: ClassroomCreateManyTeacherInput | ClassroomCreateManyTeacherInput[]
+    skipDuplicates?: boolean
   }
 
   export type ClassMemberCreateWithoutUserInput = {
@@ -24893,6 +28280,7 @@ export namespace Prisma {
 
   export type ClassMemberCreateManyUserInputEnvelope = {
     data: ClassMemberCreateManyUserInput | ClassMemberCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
@@ -25019,6 +28407,9 @@ export namespace Prisma {
     reason?: StringFilter<"QuestionReport"> | string
     note?: StringNullableFilter<"QuestionReport"> | string | null
     createdAt?: DateTimeFilter<"QuestionReport"> | Date | string
+    status?: StringFilter<"QuestionReport"> | string
+    resolution?: StringNullableFilter<"QuestionReport"> | string | null
+    resolvedAt?: DateTimeNullableFilter<"QuestionReport"> | Date | string | null
   }
 
   export type NotebookEntryUpsertWithWhereUniqueWithoutUserInput = {
@@ -25313,6 +28704,7 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
     questions?: QuestionCreateNestedManyWithoutTopicInput
   }
 
@@ -25324,6 +28716,7 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
     questions?: QuestionUncheckedCreateNestedManyWithoutTopicInput
   }
 
@@ -25334,6 +28727,7 @@ export namespace Prisma {
 
   export type TopicCreateManySubjectInputEnvelope = {
     data: TopicCreateManySubjectInput | TopicCreateManySubjectInput[]
+    skipDuplicates?: boolean
   }
 
   export type TopicUpsertWithWhereUniqueWithoutSubjectInput = {
@@ -25364,6 +28758,7 @@ export namespace Prisma {
     outcomes?: StringFilter<"Topic"> | string
     lesson?: StringNullableFilter<"Topic"> | string | null
     lessonDraft?: BoolFilter<"Topic"> | boolean
+    updatedAt?: DateTimeFilter<"Topic"> | Date | string
   }
 
   export type SubjectCreateWithoutTopicsInput = {
@@ -25391,42 +28786,62 @@ export namespace Prisma {
 
   export type QuestionCreateWithoutTopicInput = {
     id?: string
+    code?: string | null
+    type?: string
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
+    passage?: PassageCreateNestedOneWithoutQuestionsInput
     testItems?: TestQuestionCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUncheckedCreateWithoutTopicInput = {
     id?: string
+    code?: string | null
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     testItems?: TestQuestionUncheckedCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportUncheckedCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryUncheckedCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionCreateOrConnectWithoutTopicInput = {
@@ -25436,6 +28851,7 @@ export namespace Prisma {
 
   export type QuestionCreateManyTopicInputEnvelope = {
     data: QuestionCreateManyTopicInput | QuestionCreateManyTopicInput[]
+    skipDuplicates?: boolean
   }
 
   export type SubjectUpsertWithoutTopicsInput = {
@@ -25488,19 +28904,28 @@ export namespace Prisma {
     OR?: QuestionScalarWhereInput[]
     NOT?: QuestionScalarWhereInput | QuestionScalarWhereInput[]
     id?: StringFilter<"Question"> | string
+    code?: StringNullableFilter<"Question"> | string | null
     topicId?: StringFilter<"Question"> | string
+    type?: StringFilter<"Question"> | string
+    passageId?: StringNullableFilter<"Question"> | string | null
     stem?: StringFilter<"Question"> | string
     options?: StringFilter<"Question"> | string
     correctIndex?: IntFilter<"Question"> | number
     solution?: StringFilter<"Question"> | string
+    altSolution?: StringNullableFilter<"Question"> | string | null
     distractors?: StringFilter<"Question"> | string
     outcome?: StringNullableFilter<"Question"> | string | null
     difficulty?: IntFilter<"Question"> | number
+    tags?: StringFilter<"Question"> | string
     source?: StringFilter<"Question"> | string
+    sourceNote?: StringNullableFilter<"Question"> | string | null
+    editorNote?: StringNullableFilter<"Question"> | string | null
     stemHash?: StringFilter<"Question"> | string
     verified?: BoolFilter<"Question"> | boolean
     disabled?: BoolFilter<"Question"> | boolean
+    createdById?: StringNullableFilter<"Question"> | string | null
     createdAt?: DateTimeFilter<"Question"> | Date | string
+    updatedAt?: DateTimeFilter<"Question"> | Date | string
   }
 
   export type TopicCreateWithoutQuestionsInput = {
@@ -25511,6 +28936,7 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
     subject: SubjectCreateNestedOneWithoutTopicsInput
   }
 
@@ -25523,11 +28949,35 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
   }
 
   export type TopicCreateOrConnectWithoutQuestionsInput = {
     where: TopicWhereUniqueInput
     create: XOR<TopicCreateWithoutQuestionsInput, TopicUncheckedCreateWithoutQuestionsInput>
+  }
+
+  export type PassageCreateWithoutQuestionsInput = {
+    id?: string
+    title: string
+    body: string
+    subjectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PassageUncheckedCreateWithoutQuestionsInput = {
+    id?: string
+    title: string
+    body: string
+    subjectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PassageCreateOrConnectWithoutQuestionsInput = {
+    where: PassageWhereUniqueInput
+    create: XOR<PassageCreateWithoutQuestionsInput, PassageUncheckedCreateWithoutQuestionsInput>
   }
 
   export type TestQuestionCreateWithoutQuestionInput = {
@@ -25561,6 +29011,7 @@ export namespace Prisma {
 
   export type TestQuestionCreateManyQuestionInputEnvelope = {
     data: TestQuestionCreateManyQuestionInput | TestQuestionCreateManyQuestionInput[]
+    skipDuplicates?: boolean
   }
 
   export type QuestionReportCreateWithoutQuestionInput = {
@@ -25568,6 +29019,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
     user: UserCreateNestedOneWithoutReportsInput
   }
 
@@ -25577,6 +29031,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
   }
 
   export type QuestionReportCreateOrConnectWithoutQuestionInput = {
@@ -25586,6 +29043,7 @@ export namespace Prisma {
 
   export type QuestionReportCreateManyQuestionInputEnvelope = {
     data: QuestionReportCreateManyQuestionInput | QuestionReportCreateManyQuestionInput[]
+    skipDuplicates?: boolean
   }
 
   export type NotebookEntryCreateWithoutQuestionInput = {
@@ -25615,6 +29073,7 @@ export namespace Prisma {
 
   export type NotebookEntryCreateManyQuestionInputEnvelope = {
     data: NotebookEntryCreateManyQuestionInput | NotebookEntryCreateManyQuestionInput[]
+    skipDuplicates?: boolean
   }
 
   export type AssignmentQuestionCreateWithoutQuestionInput = {
@@ -25636,6 +29095,35 @@ export namespace Prisma {
 
   export type AssignmentQuestionCreateManyQuestionInputEnvelope = {
     data: AssignmentQuestionCreateManyQuestionInput | AssignmentQuestionCreateManyQuestionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type QuestionRevisionCreateWithoutQuestionInput = {
+    id?: string
+    snapshot: string
+    summary: string
+    authorId?: string | null
+    authorName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type QuestionRevisionUncheckedCreateWithoutQuestionInput = {
+    id?: string
+    snapshot: string
+    summary: string
+    authorId?: string | null
+    authorName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type QuestionRevisionCreateOrConnectWithoutQuestionInput = {
+    where: QuestionRevisionWhereUniqueInput
+    create: XOR<QuestionRevisionCreateWithoutQuestionInput, QuestionRevisionUncheckedCreateWithoutQuestionInput>
+  }
+
+  export type QuestionRevisionCreateManyQuestionInputEnvelope = {
+    data: QuestionRevisionCreateManyQuestionInput | QuestionRevisionCreateManyQuestionInput[]
+    skipDuplicates?: boolean
   }
 
   export type TopicUpsertWithoutQuestionsInput = {
@@ -25657,6 +29145,7 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     subject?: SubjectUpdateOneRequiredWithoutTopicsNestedInput
   }
 
@@ -25669,6 +29158,36 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PassageUpsertWithoutQuestionsInput = {
+    update: XOR<PassageUpdateWithoutQuestionsInput, PassageUncheckedUpdateWithoutQuestionsInput>
+    create: XOR<PassageCreateWithoutQuestionsInput, PassageUncheckedCreateWithoutQuestionsInput>
+    where?: PassageWhereInput
+  }
+
+  export type PassageUpdateToOneWithWhereWithoutQuestionsInput = {
+    where?: PassageWhereInput
+    data: XOR<PassageUpdateWithoutQuestionsInput, PassageUncheckedUpdateWithoutQuestionsInput>
+  }
+
+  export type PassageUpdateWithoutQuestionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PassageUncheckedUpdateWithoutQuestionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TestQuestionUpsertWithWhereUniqueWithoutQuestionInput = {
@@ -25761,6 +29280,257 @@ export namespace Prisma {
     order?: IntFilter<"AssignmentQuestion"> | number
   }
 
+  export type QuestionRevisionUpsertWithWhereUniqueWithoutQuestionInput = {
+    where: QuestionRevisionWhereUniqueInput
+    update: XOR<QuestionRevisionUpdateWithoutQuestionInput, QuestionRevisionUncheckedUpdateWithoutQuestionInput>
+    create: XOR<QuestionRevisionCreateWithoutQuestionInput, QuestionRevisionUncheckedCreateWithoutQuestionInput>
+  }
+
+  export type QuestionRevisionUpdateWithWhereUniqueWithoutQuestionInput = {
+    where: QuestionRevisionWhereUniqueInput
+    data: XOR<QuestionRevisionUpdateWithoutQuestionInput, QuestionRevisionUncheckedUpdateWithoutQuestionInput>
+  }
+
+  export type QuestionRevisionUpdateManyWithWhereWithoutQuestionInput = {
+    where: QuestionRevisionScalarWhereInput
+    data: XOR<QuestionRevisionUpdateManyMutationInput, QuestionRevisionUncheckedUpdateManyWithoutQuestionInput>
+  }
+
+  export type QuestionRevisionScalarWhereInput = {
+    AND?: QuestionRevisionScalarWhereInput | QuestionRevisionScalarWhereInput[]
+    OR?: QuestionRevisionScalarWhereInput[]
+    NOT?: QuestionRevisionScalarWhereInput | QuestionRevisionScalarWhereInput[]
+    id?: StringFilter<"QuestionRevision"> | string
+    questionId?: StringFilter<"QuestionRevision"> | string
+    snapshot?: StringFilter<"QuestionRevision"> | string
+    summary?: StringFilter<"QuestionRevision"> | string
+    authorId?: StringNullableFilter<"QuestionRevision"> | string | null
+    authorName?: StringNullableFilter<"QuestionRevision"> | string | null
+    createdAt?: DateTimeFilter<"QuestionRevision"> | Date | string
+  }
+
+  export type QuestionCreateWithoutPassageInput = {
+    id?: string
+    code?: string | null
+    type?: string
+    stem: string
+    options: string
+    correctIndex: number
+    solution: string
+    altSolution?: string | null
+    distractors: string
+    outcome?: string | null
+    difficulty: number
+    tags?: string
+    source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
+    stemHash: string
+    verified?: boolean
+    disabled?: boolean
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    topic: TopicCreateNestedOneWithoutQuestionsInput
+    testItems?: TestQuestionCreateNestedManyWithoutQuestionInput
+    reports?: QuestionReportCreateNestedManyWithoutQuestionInput
+    notebookEntries?: NotebookEntryCreateNestedManyWithoutQuestionInput
+    assignmentItems?: AssignmentQuestionCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionCreateNestedManyWithoutQuestionInput
+  }
+
+  export type QuestionUncheckedCreateWithoutPassageInput = {
+    id?: string
+    code?: string | null
+    topicId: string
+    type?: string
+    stem: string
+    options: string
+    correctIndex: number
+    solution: string
+    altSolution?: string | null
+    distractors: string
+    outcome?: string | null
+    difficulty: number
+    tags?: string
+    source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
+    stemHash: string
+    verified?: boolean
+    disabled?: boolean
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    testItems?: TestQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    reports?: QuestionReportUncheckedCreateNestedManyWithoutQuestionInput
+    notebookEntries?: NotebookEntryUncheckedCreateNestedManyWithoutQuestionInput
+    assignmentItems?: AssignmentQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput
+  }
+
+  export type QuestionCreateOrConnectWithoutPassageInput = {
+    where: QuestionWhereUniqueInput
+    create: XOR<QuestionCreateWithoutPassageInput, QuestionUncheckedCreateWithoutPassageInput>
+  }
+
+  export type QuestionCreateManyPassageInputEnvelope = {
+    data: QuestionCreateManyPassageInput | QuestionCreateManyPassageInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type QuestionUpsertWithWhereUniqueWithoutPassageInput = {
+    where: QuestionWhereUniqueInput
+    update: XOR<QuestionUpdateWithoutPassageInput, QuestionUncheckedUpdateWithoutPassageInput>
+    create: XOR<QuestionCreateWithoutPassageInput, QuestionUncheckedCreateWithoutPassageInput>
+  }
+
+  export type QuestionUpdateWithWhereUniqueWithoutPassageInput = {
+    where: QuestionWhereUniqueInput
+    data: XOR<QuestionUpdateWithoutPassageInput, QuestionUncheckedUpdateWithoutPassageInput>
+  }
+
+  export type QuestionUpdateManyWithWhereWithoutPassageInput = {
+    where: QuestionScalarWhereInput
+    data: XOR<QuestionUpdateManyMutationInput, QuestionUncheckedUpdateManyWithoutPassageInput>
+  }
+
+  export type QuestionCreateWithoutRevisionsInput = {
+    id?: string
+    code?: string | null
+    type?: string
+    stem: string
+    options: string
+    correctIndex: number
+    solution: string
+    altSolution?: string | null
+    distractors: string
+    outcome?: string | null
+    difficulty: number
+    tags?: string
+    source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
+    stemHash: string
+    verified?: boolean
+    disabled?: boolean
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    topic: TopicCreateNestedOneWithoutQuestionsInput
+    passage?: PassageCreateNestedOneWithoutQuestionsInput
+    testItems?: TestQuestionCreateNestedManyWithoutQuestionInput
+    reports?: QuestionReportCreateNestedManyWithoutQuestionInput
+    notebookEntries?: NotebookEntryCreateNestedManyWithoutQuestionInput
+    assignmentItems?: AssignmentQuestionCreateNestedManyWithoutQuestionInput
+  }
+
+  export type QuestionUncheckedCreateWithoutRevisionsInput = {
+    id?: string
+    code?: string | null
+    topicId: string
+    type?: string
+    passageId?: string | null
+    stem: string
+    options: string
+    correctIndex: number
+    solution: string
+    altSolution?: string | null
+    distractors: string
+    outcome?: string | null
+    difficulty: number
+    tags?: string
+    source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
+    stemHash: string
+    verified?: boolean
+    disabled?: boolean
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    testItems?: TestQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    reports?: QuestionReportUncheckedCreateNestedManyWithoutQuestionInput
+    notebookEntries?: NotebookEntryUncheckedCreateNestedManyWithoutQuestionInput
+    assignmentItems?: AssignmentQuestionUncheckedCreateNestedManyWithoutQuestionInput
+  }
+
+  export type QuestionCreateOrConnectWithoutRevisionsInput = {
+    where: QuestionWhereUniqueInput
+    create: XOR<QuestionCreateWithoutRevisionsInput, QuestionUncheckedCreateWithoutRevisionsInput>
+  }
+
+  export type QuestionUpsertWithoutRevisionsInput = {
+    update: XOR<QuestionUpdateWithoutRevisionsInput, QuestionUncheckedUpdateWithoutRevisionsInput>
+    create: XOR<QuestionCreateWithoutRevisionsInput, QuestionUncheckedCreateWithoutRevisionsInput>
+    where?: QuestionWhereInput
+  }
+
+  export type QuestionUpdateToOneWithWhereWithoutRevisionsInput = {
+    where?: QuestionWhereInput
+    data: XOR<QuestionUpdateWithoutRevisionsInput, QuestionUncheckedUpdateWithoutRevisionsInput>
+  }
+
+  export type QuestionUpdateWithoutRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    stem?: StringFieldUpdateOperationsInput | string
+    options?: StringFieldUpdateOperationsInput | string
+    correctIndex?: IntFieldUpdateOperationsInput | number
+    solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
+    distractors?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
+    stemHash?: StringFieldUpdateOperationsInput | string
+    verified?: BoolFieldUpdateOperationsInput | boolean
+    disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    topic?: TopicUpdateOneRequiredWithoutQuestionsNestedInput
+    passage?: PassageUpdateOneWithoutQuestionsNestedInput
+    testItems?: TestQuestionUpdateManyWithoutQuestionNestedInput
+    reports?: QuestionReportUpdateManyWithoutQuestionNestedInput
+    notebookEntries?: NotebookEntryUpdateManyWithoutQuestionNestedInput
+    assignmentItems?: AssignmentQuestionUpdateManyWithoutQuestionNestedInput
+  }
+
+  export type QuestionUncheckedUpdateWithoutRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
+    stem?: StringFieldUpdateOperationsInput | string
+    options?: StringFieldUpdateOperationsInput | string
+    correctIndex?: IntFieldUpdateOperationsInput | number
+    solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
+    distractors?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
+    stemHash?: StringFieldUpdateOperationsInput | string
+    verified?: BoolFieldUpdateOperationsInput | boolean
+    disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    testItems?: TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    reports?: QuestionReportUncheckedUpdateManyWithoutQuestionNestedInput
+    notebookEntries?: NotebookEntryUncheckedUpdateManyWithoutQuestionNestedInput
+    assignmentItems?: AssignmentQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+  }
+
   export type UserCreateWithoutReportsInput = {
     id: string
     name: string
@@ -25810,42 +29580,62 @@ export namespace Prisma {
 
   export type QuestionCreateWithoutReportsInput = {
     id?: string
+    code?: string | null
+    type?: string
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     topic: TopicCreateNestedOneWithoutQuestionsInput
+    passage?: PassageCreateNestedOneWithoutQuestionsInput
     testItems?: TestQuestionCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUncheckedCreateWithoutReportsInput = {
     id?: string
+    code?: string | null
     topicId: string
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     testItems?: TestQuestionUncheckedCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryUncheckedCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionCreateOrConnectWithoutReportsInput = {
@@ -25919,42 +29709,62 @@ export namespace Prisma {
 
   export type QuestionUpdateWithoutReportsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     topic?: TopicUpdateOneRequiredWithoutQuestionsNestedInput
+    passage?: PassageUpdateOneWithoutQuestionsNestedInput
     testItems?: TestQuestionUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateWithoutReportsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
     topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     testItems?: TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUncheckedUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
   export type UserCreateWithoutTestsInput = {
@@ -26066,6 +29876,7 @@ export namespace Prisma {
 
   export type TestQuestionCreateManyTestInputEnvelope = {
     data: TestQuestionCreateManyTestInput | TestQuestionCreateManyTestInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutTestsInput = {
@@ -26209,42 +30020,62 @@ export namespace Prisma {
 
   export type QuestionCreateWithoutTestItemsInput = {
     id?: string
+    code?: string | null
+    type?: string
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     topic: TopicCreateNestedOneWithoutQuestionsInput
+    passage?: PassageCreateNestedOneWithoutQuestionsInput
     reports?: QuestionReportCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUncheckedCreateWithoutTestItemsInput = {
     id?: string
+    code?: string | null
     topicId: string
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     reports?: QuestionReportUncheckedCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryUncheckedCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionCreateOrConnectWithoutTestItemsInput = {
@@ -26304,42 +30135,62 @@ export namespace Prisma {
 
   export type QuestionUpdateWithoutTestItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     topic?: TopicUpdateOneRequiredWithoutQuestionsNestedInput
+    passage?: PassageUpdateOneWithoutQuestionsNestedInput
     reports?: QuestionReportUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateWithoutTestItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
     topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     reports?: QuestionReportUncheckedUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUncheckedUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
   export type UserCreateWithoutNotebookInput = {
@@ -26391,42 +30242,62 @@ export namespace Prisma {
 
   export type QuestionCreateWithoutNotebookEntriesInput = {
     id?: string
+    code?: string | null
+    type?: string
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     topic: TopicCreateNestedOneWithoutQuestionsInput
+    passage?: PassageCreateNestedOneWithoutQuestionsInput
     testItems?: TestQuestionCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUncheckedCreateWithoutNotebookEntriesInput = {
     id?: string
+    code?: string | null
     topicId: string
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     testItems?: TestQuestionUncheckedCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportUncheckedCreateNestedManyWithoutQuestionInput
     assignmentItems?: AssignmentQuestionUncheckedCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionCreateOrConnectWithoutNotebookEntriesInput = {
@@ -26500,42 +30371,62 @@ export namespace Prisma {
 
   export type QuestionUpdateWithoutNotebookEntriesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     topic?: TopicUpdateOneRequiredWithoutQuestionsNestedInput
+    passage?: PassageUpdateOneWithoutQuestionsNestedInput
     testItems?: TestQuestionUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateWithoutNotebookEntriesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
     topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     testItems?: TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUncheckedUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
   export type UserCreateWithoutTeachingInput = {
@@ -26604,6 +30495,7 @@ export namespace Prisma {
 
   export type ClassMemberCreateManyClassroomInputEnvelope = {
     data: ClassMemberCreateManyClassroomInput | ClassMemberCreateManyClassroomInput[]
+    skipDuplicates?: boolean
   }
 
   export type AssignmentCreateWithoutClassroomInput = {
@@ -26639,6 +30531,7 @@ export namespace Prisma {
 
   export type AssignmentCreateManyClassroomInputEnvelope = {
     data: AssignmentCreateManyClassroomInput | AssignmentCreateManyClassroomInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutTeachingInput = {
@@ -26941,6 +30834,7 @@ export namespace Prisma {
 
   export type AssignmentQuestionCreateManyAssignmentInputEnvelope = {
     data: AssignmentQuestionCreateManyAssignmentInput | AssignmentQuestionCreateManyAssignmentInput[]
+    skipDuplicates?: boolean
   }
 
   export type TestCreateWithoutAssignmentInput = {
@@ -26978,6 +30872,7 @@ export namespace Prisma {
 
   export type TestCreateManyAssignmentInputEnvelope = {
     data: TestCreateManyAssignmentInput | TestCreateManyAssignmentInput[]
+    skipDuplicates?: boolean
   }
 
   export type ClassroomUpsertWithoutAssignmentsInput = {
@@ -27076,42 +30971,62 @@ export namespace Prisma {
 
   export type QuestionCreateWithoutAssignmentItemsInput = {
     id?: string
+    code?: string | null
+    type?: string
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     topic: TopicCreateNestedOneWithoutQuestionsInput
+    passage?: PassageCreateNestedOneWithoutQuestionsInput
     testItems?: TestQuestionCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionUncheckedCreateWithoutAssignmentItemsInput = {
     id?: string
+    code?: string | null
     topicId: string
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
     testItems?: TestQuestionUncheckedCreateNestedManyWithoutQuestionInput
     reports?: QuestionReportUncheckedCreateNestedManyWithoutQuestionInput
     notebookEntries?: NotebookEntryUncheckedCreateNestedManyWithoutQuestionInput
+    revisions?: QuestionRevisionUncheckedCreateNestedManyWithoutQuestionInput
   }
 
   export type QuestionCreateOrConnectWithoutAssignmentItemsInput = {
@@ -27169,42 +31084,62 @@ export namespace Prisma {
 
   export type QuestionUpdateWithoutAssignmentItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     topic?: TopicUpdateOneRequiredWithoutQuestionsNestedInput
+    passage?: PassageUpdateOneWithoutQuestionsNestedInput
     testItems?: TestQuestionUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateWithoutAssignmentItemsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
     topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     testItems?: TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUncheckedUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUncheckedUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -27251,6 +31186,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
   }
 
   export type NotebookEntryCreateManyUserInput = {
@@ -27398,6 +31336,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     question?: QuestionUpdateOneRequiredWithoutReportsNestedInput
   }
 
@@ -27407,6 +31348,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type QuestionReportUncheckedUpdateManyWithoutUserInput = {
@@ -27415,6 +31359,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type NotebookEntryUpdateWithoutUserInput = {
@@ -27501,6 +31448,7 @@ export namespace Prisma {
     outcomes?: string
     lesson?: string | null
     lessonDraft?: boolean
+    updatedAt?: Date | string
   }
 
   export type TopicUpdateWithoutSubjectInput = {
@@ -27511,6 +31459,7 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: QuestionUpdateManyWithoutTopicNestedInput
   }
 
@@ -27522,6 +31471,7 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     questions?: QuestionUncheckedUpdateManyWithoutTopicNestedInput
   }
 
@@ -27533,78 +31483,117 @@ export namespace Prisma {
     outcomes?: StringFieldUpdateOperationsInput | string
     lesson?: NullableStringFieldUpdateOperationsInput | string | null
     lessonDraft?: BoolFieldUpdateOperationsInput | boolean
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type QuestionCreateManyTopicInput = {
     id?: string
+    code?: string | null
+    type?: string
+    passageId?: string | null
     stem: string
     options: string
     correctIndex: number
     solution: string
+    altSolution?: string | null
     distractors: string
     outcome?: string | null
     difficulty: number
+    tags?: string
     source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
     stemHash: string
     verified?: boolean
     disabled?: boolean
+    createdById?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type QuestionUpdateWithoutTopicInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    passage?: PassageUpdateOneWithoutQuestionsNestedInput
     testItems?: TestQuestionUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateWithoutTopicInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     testItems?: TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput
     reports?: QuestionReportUncheckedUpdateManyWithoutQuestionNestedInput
     notebookEntries?: NotebookEntryUncheckedUpdateManyWithoutQuestionNestedInput
     assignmentItems?: AssignmentQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput
   }
 
   export type QuestionUncheckedUpdateManyWithoutTopicInput = {
     id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    passageId?: NullableStringFieldUpdateOperationsInput | string | null
     stem?: StringFieldUpdateOperationsInput | string
     options?: StringFieldUpdateOperationsInput | string
     correctIndex?: IntFieldUpdateOperationsInput | number
     solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
     distractors?: StringFieldUpdateOperationsInput | string
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
     difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
     source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
     stemHash?: StringFieldUpdateOperationsInput | string
     verified?: BoolFieldUpdateOperationsInput | boolean
     disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TestQuestionCreateManyQuestionInput = {
@@ -27625,6 +31614,9 @@ export namespace Prisma {
     reason: string
     note?: string | null
     createdAt?: Date | string
+    status?: string
+    resolution?: string | null
+    resolvedAt?: Date | string | null
   }
 
   export type NotebookEntryCreateManyQuestionInput = {
@@ -27641,6 +31633,15 @@ export namespace Prisma {
     id?: string
     assignmentId: string
     order: number
+  }
+
+  export type QuestionRevisionCreateManyQuestionInput = {
+    id?: string
+    snapshot: string
+    summary: string
+    authorId?: string | null
+    authorName?: string | null
+    createdAt?: Date | string
   }
 
   export type TestQuestionUpdateWithoutQuestionInput = {
@@ -27684,6 +31685,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user?: UserUpdateOneRequiredWithoutReportsNestedInput
   }
 
@@ -27693,6 +31697,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type QuestionReportUncheckedUpdateManyWithoutQuestionInput = {
@@ -27701,6 +31708,9 @@ export namespace Prisma {
     reason?: StringFieldUpdateOperationsInput | string
     note?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type NotebookEntryUpdateWithoutQuestionInput = {
@@ -27749,6 +31759,143 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     assignmentId?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type QuestionRevisionUpdateWithoutQuestionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    snapshot?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type QuestionRevisionUncheckedUpdateWithoutQuestionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    snapshot?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type QuestionRevisionUncheckedUpdateManyWithoutQuestionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    snapshot?: StringFieldUpdateOperationsInput | string
+    summary?: StringFieldUpdateOperationsInput | string
+    authorId?: NullableStringFieldUpdateOperationsInput | string | null
+    authorName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type QuestionCreateManyPassageInput = {
+    id?: string
+    code?: string | null
+    topicId: string
+    type?: string
+    stem: string
+    options: string
+    correctIndex: number
+    solution: string
+    altSolution?: string | null
+    distractors: string
+    outcome?: string | null
+    difficulty: number
+    tags?: string
+    source?: string
+    sourceNote?: string | null
+    editorNote?: string | null
+    stemHash: string
+    verified?: boolean
+    disabled?: boolean
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type QuestionUpdateWithoutPassageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    stem?: StringFieldUpdateOperationsInput | string
+    options?: StringFieldUpdateOperationsInput | string
+    correctIndex?: IntFieldUpdateOperationsInput | number
+    solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
+    distractors?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
+    stemHash?: StringFieldUpdateOperationsInput | string
+    verified?: BoolFieldUpdateOperationsInput | boolean
+    disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    topic?: TopicUpdateOneRequiredWithoutQuestionsNestedInput
+    testItems?: TestQuestionUpdateManyWithoutQuestionNestedInput
+    reports?: QuestionReportUpdateManyWithoutQuestionNestedInput
+    notebookEntries?: NotebookEntryUpdateManyWithoutQuestionNestedInput
+    assignmentItems?: AssignmentQuestionUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUpdateManyWithoutQuestionNestedInput
+  }
+
+  export type QuestionUncheckedUpdateWithoutPassageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    stem?: StringFieldUpdateOperationsInput | string
+    options?: StringFieldUpdateOperationsInput | string
+    correctIndex?: IntFieldUpdateOperationsInput | number
+    solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
+    distractors?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
+    stemHash?: StringFieldUpdateOperationsInput | string
+    verified?: BoolFieldUpdateOperationsInput | boolean
+    disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    testItems?: TestQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    reports?: QuestionReportUncheckedUpdateManyWithoutQuestionNestedInput
+    notebookEntries?: NotebookEntryUncheckedUpdateManyWithoutQuestionNestedInput
+    assignmentItems?: AssignmentQuestionUncheckedUpdateManyWithoutQuestionNestedInput
+    revisions?: QuestionRevisionUncheckedUpdateManyWithoutQuestionNestedInput
+  }
+
+  export type QuestionUncheckedUpdateManyWithoutPassageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    topicId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    stem?: StringFieldUpdateOperationsInput | string
+    options?: StringFieldUpdateOperationsInput | string
+    correctIndex?: IntFieldUpdateOperationsInput | number
+    solution?: StringFieldUpdateOperationsInput | string
+    altSolution?: NullableStringFieldUpdateOperationsInput | string | null
+    distractors?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    difficulty?: IntFieldUpdateOperationsInput | number
+    tags?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceNote?: NullableStringFieldUpdateOperationsInput | string | null
+    editorNote?: NullableStringFieldUpdateOperationsInput | string | null
+    stemHash?: StringFieldUpdateOperationsInput | string
+    verified?: BoolFieldUpdateOperationsInput | boolean
+    disabled?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TestQuestionCreateManyTestInput = {

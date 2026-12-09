@@ -115,6 +115,9 @@ Prisma.NullTypes = {
  */
 
 exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
+  ReadUncommitted: 'ReadUncommitted',
+  ReadCommitted: 'ReadCommitted',
+  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 });
 
@@ -186,23 +189,52 @@ exports.Prisma.TopicScalarFieldEnum = {
   subjectId: 'subjectId',
   outcomes: 'outcomes',
   lesson: 'lesson',
-  lessonDraft: 'lessonDraft'
+  lessonDraft: 'lessonDraft',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.QuestionScalarFieldEnum = {
   id: 'id',
+  code: 'code',
   topicId: 'topicId',
+  type: 'type',
+  passageId: 'passageId',
   stem: 'stem',
   options: 'options',
   correctIndex: 'correctIndex',
   solution: 'solution',
+  altSolution: 'altSolution',
   distractors: 'distractors',
   outcome: 'outcome',
   difficulty: 'difficulty',
+  tags: 'tags',
   source: 'source',
+  sourceNote: 'sourceNote',
+  editorNote: 'editorNote',
   stemHash: 'stemHash',
   verified: 'verified',
   disabled: 'disabled',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PassageScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  body: 'body',
+  subjectId: 'subjectId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.QuestionRevisionScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  snapshot: 'snapshot',
+  summary: 'summary',
+  authorId: 'authorId',
+  authorName: 'authorName',
   createdAt: 'createdAt'
 };
 
@@ -212,7 +244,10 @@ exports.Prisma.QuestionReportScalarFieldEnum = {
   questionId: 'questionId',
   reason: 'reason',
   note: 'note',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  status: 'status',
+  resolution: 'resolution',
+  resolvedAt: 'resolvedAt'
 };
 
 exports.Prisma.TestScalarFieldEnum = {
@@ -293,6 +328,11 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
@@ -307,6 +347,8 @@ exports.Prisma.ModelName = {
   Subject: 'Subject',
   Topic: 'Topic',
   Question: 'Question',
+  Passage: 'Passage',
+  QuestionRevision: 'QuestionRevision',
   QuestionReport: 'QuestionReport',
   Test: 'Test',
   TestQuestion: 'TestQuestion',

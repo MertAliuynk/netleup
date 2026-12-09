@@ -5,7 +5,7 @@ import { useState } from "react";
 import { BookOpen, ChevronDown, PencilLine, Trash2 } from "lucide-react";
 
 import { api, type RouterOutputs } from "~/trpc/react";
-import { InlineMarkdown, Markdown } from "~/components/markdown";
+import { InlineMarkdown, Markdown, QuestionBody } from "~/components/markdown";
 import { Skeleton } from "~/components/ui";
 import { subjectColor } from "~/components/subject-colors";
 import { MutationOverlay } from "~/components/start-test";
@@ -270,7 +270,7 @@ function EntryCard({ entry, input }: { entry: Entry; input: { status: Status; su
         </button>
       ) : (
         <div className={cn("mt-3 ml-11 transition-opacity", done && "opacity-70")}>
-          <Markdown className="prose-question">{entry.stem}</Markdown>
+          <QuestionBody passage={entry.passage} stem={entry.stem} />
 
           <div className="mt-4 space-y-1.5">
             {entry.options.map((opt, i) => {

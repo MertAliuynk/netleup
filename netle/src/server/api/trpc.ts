@@ -123,3 +123,13 @@ export const protectedProcedure = t.procedure
       },
     });
   });
+
+/** Sadece yöneticiler (role = "admin"). Rol her istekte veritabanından okunur. */
+export const adminProcedure = protectedProcedure.use(async ({ ctx, next }) => {
+  const u = await ctx.db.user.findUnique({
+    where: { id: ctx.session.user.id },
+    select: { role: true, name: true },
+  });
+  if (u?.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+  return next({ ctx: { admin: { id: ctx.session.user.id, name: u.name } } });
+});

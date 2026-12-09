@@ -53,7 +53,6 @@ export const contentRouter = createTRPCRouter({
               slug: true,
               name: true,
               order: true,
-              lesson: true,
               _count: {
                 select: { questions: { where: { verified: true, disabled: false } } },
               },
@@ -63,7 +62,12 @@ export const contentRouter = createTRPCRouter({
       });
       if (!subject) throw new TRPCError({ code: "NOT_FOUND" });
 
-      const stats = await getTopicStats(ctx.session.user.id);
+      // Anlatım metnini çekmeden hangi konularda anlatım olduğunu öğren
+      const [stats, withLesson] = await Promise.all([
+        getTopicStats(ctx.session.user.id),
+        ctx.db.topic.findMany({ where: { subjectId: subject.id, lesson: { not: null } }, select: { id: true } }),
+      ]);
+      const lessonIds = new Set(withLesson.map((t) => t.id));
       return {
         id: subject.id,
         slug: subject.slug,
@@ -77,7 +81,7 @@ export const contentRouter = createTRPCRouter({
             slug: t.slug,
             name: t.name,
             order: t.order,
-            hasLesson: Boolean(t.lesson),
+            hasLesson: lessonIds.has(t.id),
             poolSize: t._count.questions,
             solved: st?.total ?? 0,
             accuracy: st ? percent(st.correct, st.total) : null,

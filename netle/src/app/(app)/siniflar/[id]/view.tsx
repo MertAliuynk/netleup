@@ -132,7 +132,7 @@ export function ClassDetailView({ id }: { id: string }) {
             <div className="card p-8 text-center">
               <p className="text-lg font-extrabold">Sınıfında henüz öğrenci yok</p>
               <p className="mx-auto mt-2 max-w-md text-ink-2">
-                Öğrencilerine bu kodu ver. Netle'de <b>Sınıflarım</b> sayfasından kodu girerek katılabilirler.
+                Öğrencilerine bu kodu ver. NetleUp'ta <b>Sınıflarım</b> sayfasından kodu girerek katılabilirler.
               </p>
               <div className="mt-5 inline-block rounded-2xl border-2 border-dashed border-line-2 px-8 py-4 font-mono text-4xl font-extrabold tracking-[0.3em]">
                 {data.code}

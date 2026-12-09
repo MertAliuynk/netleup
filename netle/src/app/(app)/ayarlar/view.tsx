@@ -6,6 +6,7 @@ import { Check } from "lucide-react";
 
 import { api } from "~/trpc/react";
 import { authClient } from "~/server/better-auth/client";
+import { ThemeSelect } from "~/components/theme";
 import { ErrorBox, PageHeader, Skeleton, Spinner } from "~/components/ui";
 import { cn, FIELD_LABEL, formatDate } from "~/lib/utils";
 
@@ -221,8 +222,117 @@ export function SettingsView() {
         </form>
       </Section>
 
+      <Section title="Görünüm" description="Sistem seçiliyse cihazının ayarına göre açık ya da koyu olur.">
+        <ThemeSelect />
+      </Section>
+
+      {me.role !== "admin" && (
+        <Section
+          title="Hesap türü"
+          description="Öğretmen hesabıyla sınıf oluşturup ödev verebilirsin."
+        >
+          <div className="grid grid-cols-2 gap-2">
+            {(
+              [
+                ["student", "Öğrenci"],
+                ["teacher", "Öğretmen"],
+              ] as const
+            ).map(([r, l]) => (
+              <button
+                key={r}
+                type="button"
+                disabled={update.isPending}
+                onClick={() => {
+                  if (r !== me.role) void save("role", { role: r }).then(() => router.push(r === "teacher" ? "/siniflar" : "/panel"));
+                }}
+                className={cn(
+                  "h-11 rounded-xl border-2 text-sm font-bold transition",
+                  me.role === r ? "border-brand bg-brand-soft text-brand-dark" : "border-line text-ink-2 hover:border-line-2",
+                )}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        </Section>
+      )}
+
       <PasswordSection />
+      <DeleteAccountSection />
     </>
+  );
+}
+
+function DeleteAccountSection() {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [confirmText, setConfirmText] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function onDelete(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    const { error } = await authClient.deleteUser({ password });
+    setLoading(false);
+    if (error) {
+      setError(error.code === "INVALID_PASSWORD" ? "Şifren hatalı." : (error.message ?? "Hesap silinemedi."));
+      return;
+    }
+    router.push("/");
+    router.refresh();
+  }
+
+  return (
+    <Section
+      title="Hesabı sil"
+      description="Hesabın ve bütün verilerin (testler, istatistikler, yanlış defteri, sınıf üyelikleri) kalıcı olarak silinir."
+    >
+      {!open ? (
+        <button type="button" onClick={() => setOpen(true)} className="btn btn-secondary btn-sm text-bad">
+          Hesabımı silmek istiyorum
+        </button>
+      ) : (
+        <form onSubmit={onDelete} className="space-y-4">
+          <p className="rounded-xl bg-bad-soft px-4 py-3 text-sm text-bad-dark">
+            Bu işlem geri alınamaz. Öğretmen hesabıysan oluşturduğun sınıflar ve ödevler de silinir.
+          </p>
+          {error && <ErrorBox message={error} />}
+          <div>
+            <label htmlFor="delpw" className="label">Şifren</label>
+            <input
+              id="delpw"
+              type="password"
+              autoComplete="current-password"
+              className="input"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
+          <div>
+            <label htmlFor="delconfirm" className="label">
+              Onaylamak için <b>SİL</b> yaz
+            </label>
+            <input id="delconfirm" className="input" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} />
+          </div>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => setOpen(false)} className="btn btn-ghost btn-sm">
+              Vazgeç
+            </button>
+            <button
+              className="btn btn-sm border-bad-dark bg-bad text-white hover:brightness-110"
+              disabled={loading || !password || confirmText.trim().toLocaleUpperCase("tr") !== "SİL"}
+            >
+              {loading && <Spinner />}
+              Hesabımı kalıcı olarak sil
+            </button>
+          </div>
+        </form>
+      )}
+    </Section>
   );
 }
 

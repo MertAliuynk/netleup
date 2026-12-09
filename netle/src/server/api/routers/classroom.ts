@@ -380,6 +380,14 @@ export const classroomRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const c = await ownClass(ctx.db, ctx.session.user.id, input.classroomId);
 
+      const existing = await ctx.db.topic.count({ where: { id: { in: input.topicIds } } });
+      if (existing !== new Set(input.topicIds).size) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Seçilen konulardan bazıları bulunamadı." });
+      }
+      if (input.dueAt && input.dueAt < new Date()) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Teslim tarihi geçmişte olamaz." });
+      }
+
       let questionIds: string[] = [];
       if (input.sameQuestions) {
         const counts = distribute(input.count, input.topicIds.length);
@@ -499,11 +507,13 @@ export const classroomRouter = createTRPCRouter({
           else dist[r.selectedIndex]!++;
         }
         const notes = JSON.parse(q.distractors) as string[];
+        // En çok seçilen yanlış şık (döngü, ki TypeScript tipi doğru daraltsın)
         let topWrong: { letter: string; count: number; note: string | null } | null = null;
-        dist.forEach((n, i) => {
-          if (i === q.correctIndex || n === 0) return;
+        for (let i = 0; i < dist.length; i++) {
+          const n = dist[i]!;
+          if (i === q.correctIndex || n === 0) continue;
           if (!topWrong || n > topWrong.count) topWrong = { letter: LETTERS[i]!, count: n, note: notes[i]?.trim() || null };
-        });
+        }
         return {
           id: q.id,
           order: aq.order,
@@ -516,7 +526,7 @@ export const classroomRouter = createTRPCRouter({
           distribution: dist,
           blank,
           accuracy: rows.length ? percent(dist[q.correctIndex]!, rows.length) : null,
-          topWrong: topWrong as { letter: string; count: number; note: string | null } | null,
+          topWrong,
         };
       });
 

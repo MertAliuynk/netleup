@@ -13,6 +13,9 @@
 /prisma/db.sqlite-journal
 db.sqlite
 
+# yönetim panelinden yüklenen görseller (veritabanıyla birlikte yedeklenmeli)
+/uploads
+
 # next.js
 /.next/
 /out/

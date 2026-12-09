@@ -1,3 +1,4 @@
+import { adminRouter } from "~/server/api/routers/admin";
 import { classroomRouter } from "~/server/api/routers/classroom";
 import { contentRouter } from "~/server/api/routers/content";
 import { examRouter } from "~/server/api/routers/exam";
@@ -17,6 +18,7 @@ export const appRouter = createTRPCRouter({
   stats: statsRouter,
   user: userRouter,
   question: questionRouter,
+  admin: adminRouter,
 });
 
 export type AppRouter = typeof appRouter;

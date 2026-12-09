@@ -31,6 +31,7 @@ export const notebookRouter = createTRPCRouter({
           include: {
             question: {
               include: {
+                passage: { select: { body: true } },
                 topic: {
                   select: {
                     name: true,
@@ -80,6 +81,8 @@ export const notebookRouter = createTRPCRouter({
             reviewMethod: e.reviewMethod,
             note: e.note,
             selectedIndex: e.selectedIndex,
+            code: q.code,
+            passage: q.passage?.body ?? null,
             stem: q.stem,
             options: JSON.parse(q.options) as string[],
             correctIndex: q.correctIndex,

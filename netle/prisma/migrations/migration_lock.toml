@@ -1,0 +1,2 @@
+# Prisma tarafından yönetilir
+provider = "postgresql"

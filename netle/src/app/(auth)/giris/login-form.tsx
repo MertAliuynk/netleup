@@ -63,9 +63,14 @@ export function LoginForm() {
           />
         </div>
         <div>
-          <label htmlFor="password" className="label">
-            Şifre
-          </label>
+          <div className="mb-1.5 flex items-baseline justify-between">
+            <label htmlFor="password" className="label mb-0">
+              Şifre
+            </label>
+            <Link href="/sifremi-unuttum" className="text-sm font-semibold text-brand hover:underline">
+              Şifremi unuttum
+            </Link>
+          </div>
           <div className="relative">
             <input
               id="password"

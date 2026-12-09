@@ -8,6 +8,7 @@ import {
   type DraftQuestion,
 } from "~/server/ai/questions";
 import { shuffle } from "~/lib/utils";
+import { codePrefix } from "~/lib/question-meta";
 
 const BATCH_SIZE = 5;
 const MAX_PARALLEL = 4;
@@ -19,6 +20,43 @@ export function stemHash(stem: string) {
     .replace(/[.,;:!?'"`]/g, "")
     .trim();
   return createHash("sha256").update(normalized).digest("hex");
+}
+
+/**
+ * Elle girilen sorular için: kök + şıklar + (varsa) ortak metin birlikte.
+ * Paragraf sorularında "Bu parçada asıl anlatılmak istenen..." gibi kökler tekrar ettiği için sadece kök yetmez.
+ */
+export function contentHash(stem: string, options: string[], passageId?: string | null) {
+  return stemHash([passageId ?? "", stem, ...options].join("␟"));
+}
+
+/** Konu için sıradaki okunabilir kod: TMAT-15-0042 */
+export async function nextCode(topicId: string) {
+  const topic = await db.topic.findUniqueOrThrow({
+    where: { id: topicId },
+    select: { order: true, subject: { select: { slug: true } } },
+  });
+  const prefix = codePrefix(topic.subject.slug, topic.order);
+  const last = await db.question.findFirst({
+    where: { code: { startsWith: prefix } },
+    orderBy: { code: "desc" },
+    select: { code: true },
+  });
+  const n = last?.code ? Number(last.code.slice(prefix.length)) + 1 : 1;
+  return `${prefix}${String(n).padStart(4, "0")}`;
+}
+
+/** Kodu olmayan eski sorulara kod verir (seed sonrası çalışır). */
+export async function backfillCodes() {
+  const rows = await db.question.findMany({
+    where: { code: null },
+    orderBy: { createdAt: "asc" },
+    select: { id: true, topicId: true },
+  });
+  for (const r of rows) {
+    await db.question.update({ where: { id: r.id }, data: { code: await nextCode(r.topicId) } });
+  }
+  return rows.length;
 }
 
 export async function saveQuestion(
@@ -34,6 +72,7 @@ export async function saveQuestion(
     await db.question.create({
       data: {
         topicId,
+        code: await nextCode(topicId),
         stem: q.stem,
         options: JSON.stringify(q.options),
         correctIndex: q.correctIndex,

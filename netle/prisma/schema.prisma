@@ -6,9 +6,9 @@ generator client {
   output   = "../generated/prisma"
 }
 
-// Geliştirmede SQLite. Yayına alırken provider'ı "postgresql" yapıp DATABASE_URL'i değiştirmen yeterli.
+// PostgreSQL (yerelde de yayında da). Bağlantı adresi .env içindeki DATABASE_URL.
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -30,7 +30,7 @@ model User {
   examYear  Int    @default(2027)
   dailyGoal Int    @default(40) // günlük soru hedefi
   targetNet Int?
-  role      String @default("student") // student | teacher
+  role      String @default("student") // student | teacher | admin
 
   tests           Test[]
   reports         QuestionReport[]
@@ -111,6 +111,7 @@ model Topic {
   // Konu anlatımı (Markdown + LaTeX). Boşsa "hazırlanıyor" gösterilir.
   lesson      String?
   lessonDraft Boolean @default(false) // AI taslağı, henüz kontrol edilmedi
+  updatedAt   DateTime @default(now()) @updatedAt // sitemap'teki "son değişiklik"
 
   questions Question[]
 
@@ -120,30 +121,70 @@ model Topic {
 
 // ---------- Soru havuzu ----------
 
+// Durum: verified=false -> taslak (öğrenciye gitmez), verified=true -> yayında, disabled=true -> emekli.
 model Question {
   id           String   @id @default(cuid())
+  // Okunabilir kod (ör. TMAT-15-0042). Hata bildirimlerinde ve yönetim panelinde kullanılır.
+  code         String?  @unique
   topicId      String
   topic        Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
-  stem         String // soru metni (Markdown + LaTeX)
+  // standard | paragraph | premise | blank | underline | numbered | punctuation | visual | table
+  type         String   @default("standard")
+  passageId    String? // birden fazla sorunun paylaştığı paragraf/metin
+  passage      Passage? @relation(fields: [passageId], references: [id], onDelete: SetNull)
+  stem         String // soru metni (Markdown + LaTeX + Netle eklentileri)
   options      String // JSON: string[5]
   correctIndex Int
   solution     String // adım adım çözüm
+  altSolution  String? // pratik / kısa yol çözüm
   // JSON: string[5]. Her yanlış şık için "bu şıkkı seçen öğrenci büyük ihtimalle şunu yaptı" notu.
   distractors  String
   outcome      String? // hangi alt kazanımı ölçtüğü
   difficulty   Int // 1 kolay, 2 orta, 3 zor
-  source       String   @default("ai") // ai | seed
+  tags         String   @default("") // virgülle ayrılmış: olumsuz-kok, islem-hatasi...
+  source       String   @default("ai") // ai | seed | manual
+  sourceNote   String? // kaynak açıklaması (ör. "2023 TYT benzeri")
+  editorNote   String? // sadece editörlerin gördüğü not
   stemHash     String   @unique // tekrar eden soruları engellemek için
   verified     Boolean  @default(false)
-  disabled     Boolean  @default(false) // bildirim sonrası havuzdan çıkarıldı
+  disabled     Boolean  @default(false)
+  createdById  String?
   createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
 
   testItems       TestQuestion[]
   reports         QuestionReport[]
   notebookEntries NotebookEntry[]
   assignmentItems AssignmentQuestion[]
+  revisions       QuestionRevision[]
 
   @@index([topicId, verified, disabled])
+  @@index([passageId])
+}
+
+// Paragraf soruları için ortak metin ("1-3. soruları aşağıdaki parçaya göre cevaplayınız")
+model Passage {
+  id        String     @id @default(cuid())
+  title     String // yönetim panelinde ayırt etmek için kısa başlık
+  body      String // Markdown
+  subjectId String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @default(now()) @updatedAt
+  questions Question[]
+}
+
+// Her düzenlemede sorunun önceki hali saklanır; geri alınabilir.
+model QuestionRevision {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  snapshot   String // JSON: düzenlemeden ÖNCEKİ hal
+  summary    String // "Cevap anahtarı C → D" gibi
+  authorId   String?
+  authorName String?
+  createdAt  DateTime @default(now())
+
+  @@index([questionId, createdAt])
 }
 
 model QuestionReport {
@@ -155,8 +196,12 @@ model QuestionReport {
   reason     String
   note       String?
   createdAt  DateTime @default(now())
+  status     String    @default("open") // open | resolved
+  resolution String? // editörün çözüm notu
+  resolvedAt DateTime?
 
   @@unique([userId, questionId])
+  @@index([status])
 }
 
 // ---------- Testler ----------

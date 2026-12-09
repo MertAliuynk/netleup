@@ -20,6 +20,11 @@ export default tseslint.config(
     rules: {
       // Türkçe metinlerde kesme işareti çok sık ("TYT'ye"), kaçışlamak okunurluğu bozuyor.
       "react/no-unescaped-entities": "off",
+      // `metin.trim() || null` bilinçli: boş metin de "yok" sayılmalı.
+      "@typescript-eslint/prefer-nullish-coalescing": [
+        "error",
+        { ignorePrimitives: { string: true } },
+      ],
       "@typescript-eslint/array-type": "off",
       "@typescript-eslint/consistent-type-definitions": "off",
       "@typescript-eslint/consistent-type-imports": [

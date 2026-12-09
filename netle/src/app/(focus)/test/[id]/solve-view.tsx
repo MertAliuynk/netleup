@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import { api, type RouterOutputs } from "~/trpc/react";
-import { InlineMarkdown, Markdown } from "~/components/markdown";
+import { InlineMarkdown, Markdown, QuestionBody } from "~/components/markdown";
 import { ReportDialog } from "~/components/report-dialog";
 import { EmptyState, ProgressBar, Skeleton, Spinner } from "~/components/ui";
 import { cn, DIFFICULTY_LABEL, LETTERS } from "~/lib/utils";
@@ -26,8 +26,16 @@ type Item = Test["items"][number];
 // "A'yı seçtin", "B'yi seçtin" ...
 const ACC: Record<string, string> = { A: "A'yı", B: "B'yi", C: "C'yi", D: "D'yi", E: "E'yi" };
 
-function useElapsed(running: boolean) {
+/** Kayıtlı sürelerden başlar: sayfa yenilense de sayaç sıfırlanmaz */
+function useElapsed(running: boolean, baseSec: number) {
   const [sec, setSec] = useState(0);
+  const started = useRef(false);
+  useEffect(() => {
+    if (!started.current && baseSec > 0) {
+      started.current = true;
+      setSec(baseSec);
+    }
+  }, [baseSec]);
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => setSec((s) => s + 1), 1000);
@@ -86,7 +94,8 @@ export function SolveView({ testId }: { testId: string }) {
   const current: Item | undefined = index !== null ? items[index] : undefined;
   const answeredCount = items.filter((i) => i.answered).length;
   const allAnswered = items.length > 0 && answeredCount === items.length;
-  const elapsed = useElapsed(!!test && test.status === "active");
+  const recorded = useMemo(() => items.reduce((a, i) => a + (i.timeSpentSec ?? 0), 0), [items]);
+  const elapsed = useElapsed(!!test && test.status === "active", recorded);
 
   const goTo = useCallback(
     (i: number) => {
@@ -225,10 +234,15 @@ export function SolveView({ testId }: { testId: string }) {
               {current.subjectName} · {current.topicName}
             </span>
             <span className="chip">{DIFFICULTY_LABEL[current.difficulty]}</span>
+            {current.code && (
+              <span className="ml-auto font-mono text-xs text-ink-3" title="Soru kodu (hata bildirirken işe yarar)">
+                {current.code}
+              </span>
+            )}
           </div>
 
           <div className="card px-5 py-6 sm:px-8 sm:py-7">
-            <Markdown className="prose-question">{current.stem}</Markdown>
+            <QuestionBody passage={current.passage} stem={current.stem} />
           </div>
 
           <div className="mt-4 space-y-2.5">
@@ -501,6 +515,12 @@ function Feedback({
           {showSolution && (
             <div className="border-t border-line px-5 py-5">
               <Markdown>{item.solution}</Markdown>
+              {item.altSolution && (
+                <div className="mt-4 rounded-xl bg-marker-soft px-4 py-3">
+                  <div className="eyebrow mb-1">Pratik yol</div>
+                  <Markdown>{item.altSolution}</Markdown>
+                </div>
+              )}
             </div>
           )}
         </div>

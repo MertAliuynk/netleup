@@ -33,7 +33,7 @@ function PendingStrip({ notebookOpen }: { notebookOpen: number }) {
   if (!pending?.length && notebookOpen === 0) return null;
   const next = pending?.[0];
   return (
-    <div className="mb-6 grid gap-3 sm:grid-cols-2">
+    <div className={cn("mb-6 grid gap-3", next && notebookOpen > 0 && "sm:grid-cols-2")}>
       {next && (
         <Link
           href="/siniflar"

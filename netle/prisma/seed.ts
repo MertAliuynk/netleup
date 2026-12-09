@@ -3,13 +3,31 @@
 //   npm run db:seed
 
 import { db } from "~/server/db";
-import { saveQuestion } from "~/server/services/question-pool";
+import { backfillCodes, saveQuestion } from "~/server/services/question-pool";
 import { LETTERS, shuffle } from "~/lib/utils";
 import { curriculum, slugify } from "./data/curriculum";
 import { lessons } from "./data/lessons";
 import { seedQuestions } from "./data/questions";
 
+// Adı değişen konular: eski adres → yeni adres. Konu (soruları ve anlatımıyla) taşınır, kopyası oluşmaz.
+const RENAMED: Record<string, string> = {
+  "ayt-matematik/logaritma": "ayt-matematik/ustel-ve-logaritmik-fonksiyonlar",
+};
+
+async function migrateRenamed() {
+  for (const [from, to] of Object.entries(RENAMED)) {
+    const [subjectSlug, fromSlug] = from.split("/") as [string, string];
+    const toSlug = to.split("/")[1]!;
+    const subject = await db.subject.findUnique({ where: { slug: subjectSlug } });
+    if (!subject) continue;
+    const old = await db.topic.findUnique({ where: { subjectId_slug: { subjectId: subject.id, slug: fromSlug } } });
+    const exists = await db.topic.findUnique({ where: { subjectId_slug: { subjectId: subject.id, slug: toSlug } } });
+    if (old && !exists) await db.topic.update({ where: { id: old.id }, data: { slug: toSlug } });
+  }
+}
+
 async function main() {
+  await migrateRenamed();
   const topicIds = new Map<string, string>();
 
   for (const [si, s] of curriculum.entries()) {
@@ -73,6 +91,9 @@ async function main() {
     );
     if (ok) added++;
   }
+
+  const coded = await backfillCodes();
+  if (coded) console.log(`${coded} soruya kod verildi.`);
 
   const topicCount = curriculum.reduce((a, s) => a + s.topics.length, 0);
   console.log(

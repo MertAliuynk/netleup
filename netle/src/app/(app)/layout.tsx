@@ -4,6 +4,9 @@ import { AppShell } from "~/components/app-shell";
 import { getSession } from "~/server/better-auth/server";
 import { db } from "~/server/db";
 
+// Kişisel sayfalar arama motorlarına kapalı
+export const metadata = { robots: { index: false, follow: false } };
+
 export default async function AppLayout({
   children,
 }: {

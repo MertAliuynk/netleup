@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { BookMarked, Check, ChevronDown, Flag, Minus, RotateCcw, X } from "lucide-react";
 
 import { api, type RouterOutputs } from "~/trpc/react";
-import { InlineMarkdown, Markdown } from "~/components/markdown";
+import { InlineMarkdown, Markdown, QuestionBody } from "~/components/markdown";
 import { ReportDialog } from "~/components/report-dialog";
 import { accuracyTone, EmptyState, ProgressBar, Skeleton } from "~/components/ui";
 import { MutationOverlay, useCreateMistakesTest } from "~/components/start-test";
@@ -288,7 +288,7 @@ function ReviewItem({ item, onReport }: { item: Item; onReport: () => void }) {
 
       {open && (
         <div className="border-t border-line px-5 py-5">
-          <Markdown className="prose-question">{item.stem}</Markdown>
+          <QuestionBody passage={item.passage} stem={item.stem} />
           <div className="mt-4 space-y-2">
             {item.options.map((opt, i) => {
               const correct = item.correctIndex === i;
@@ -326,6 +326,12 @@ function ReviewItem({ item, onReport }: { item: Item; onReport: () => void }) {
             <div className="mt-4 rounded-xl bg-paper px-5 py-4">
               <div className="eyebrow mb-2">Çözüm</div>
               <Markdown>{item.solution}</Markdown>
+              {item.altSolution && (
+                <>
+                  <div className="eyebrow mt-4 mb-2">Pratik yol</div>
+                  <Markdown>{item.altSolution}</Markdown>
+                </>
+              )}
             </div>
           )}
 

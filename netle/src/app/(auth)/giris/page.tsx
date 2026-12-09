@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = { title: "Giriş yap" };
+export const metadata: Metadata = { title: "Giriş yap", robots: { index: false, follow: true } };
 
 export default function LoginPage() {
   return (

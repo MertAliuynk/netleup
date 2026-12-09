@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "next build",
     "check": "next lint && tsc --noEmit",
@@ -13,6 +16,10 @@
     "db:seed": "tsx --env-file=.env prisma/seed.ts",
     "pool:fill": "tsx --env-file=.env scripts/fill-pool.ts",
     "lessons:generate": "tsx --env-file=.env scripts/generate-lessons.ts",
+    "admin:make": "tsx --env-file=.env scripts/make-admin.ts",
+    "start:prod": "prisma migrate deploy && next start",
+    "prod:seed": "tsx prisma/seed.ts",
+    "prod:admin": "tsx scripts/make-admin.ts",
     "dev": "next dev --turbo",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mdx}\" --cache",
     "format:write": "prettier --write \"**/*.{ts,tsx,js,jsx,mdx}\" --cache",
@@ -40,16 +47,19 @@
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
     "rehype-katex": "^7.0.1",
+    "remark-breaks": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "server-only": "^0.0.1",
     "superjson": "^2.2.1",
+    "unist-util-visit": "^5.1.0",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@tailwindcss/postcss": "^4.0.15",
     "@types/katex": "^0.16.8",
+    "@types/mdast": "^4.0.4",
     "@types/node": "^20.14.10",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
@@ -63,6 +73,9 @@
     "tsx": "^4.23.15",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.27.0"
+  },
+  "overrides": {
+    "katex": "$katex"
   },
   "ct3aMetadata": {
     "initVersion": "7.40.0"

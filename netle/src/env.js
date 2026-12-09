@@ -16,6 +16,9 @@ export const env = createEnv({
     // Boşsa site çalışır ama yeni soru üretemez, sadece havuzdaki soruları kullanır.
     ANTHROPIC_API_KEY: z.string().optional(),
     ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),
+    // Şifre sıfırlama e-postaları (boşsa e-posta terminale yazılır)
+    RESEND_API_KEY: z.string().optional(),
+    MAIL_FROM: z.string().default("NetleUp <noreply@netleup.com>"),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
@@ -27,7 +30,8 @@ export const env = createEnv({
    * `NEXT_PUBLIC_`.
    */
   client: {
-    // NEXT_PUBLIC_CLIENTVAR: z.string(),
+    // Sitenin yayındaki adresi (canonical, sitemap, Open Graph için). Sonunda / olmadan.
+    NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
   },
 
   /**
@@ -40,6 +44,9 @@ export const env = createEnv({
     DATABASE_URL: process.env.DATABASE_URL,
     ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
     ANTHROPIC_MODEL: process.env.ANTHROPIC_MODEL,
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    MAIL_FROM: process.env.MAIL_FROM,
     NODE_ENV: process.env.NODE_ENV,
   },
   /**
