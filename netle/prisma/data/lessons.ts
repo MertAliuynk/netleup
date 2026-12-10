@@ -1,7 +1,53 @@
 // Elle yazılmış konu anlatımları. Anahtar: "<ders-slug>/<konu-slug>"
 // String.raw kullanıyoruz ki LaTeX'teki ters eğik çizgiler bozulmasın.
+// Ders ders dosyalar: lessons/ klasörü. Grafik/kod blokları için ``` yerine ~~~ kullanılır
+// (String.raw içinde ters tırnak yazılamaz).
 
-export const lessons: Record<string, string> = {
+import { tytMatematik } from "./lessons/tyt-matematik";
+import { tytGeometri1 } from "./lessons/tyt-geometri-1";
+import { tytGeometri2 } from "./lessons/tyt-geometri-2";
+import { tytTurkce1 } from "./lessons/tyt-turkce-1";
+import { tytTurkce2 } from "./lessons/tyt-turkce-2";
+import { tytFizik1 } from "./lessons/tyt-fizik-1";
+import { tytFizik2 } from "./lessons/tyt-fizik-2";
+import { tytKimya1 } from "./lessons/tyt-kimya-1";
+import { tytKimya2 } from "./lessons/tyt-kimya-2";
+import { tytBiyoloji1 } from "./lessons/tyt-biyoloji-1";
+import { tytBiyoloji2 } from "./lessons/tyt-biyoloji-2";
+import { tytTarih1 } from "./lessons/tyt-tarih-1";
+import { tytTarih2 } from "./lessons/tyt-tarih-2";
+import { tytCografya1 } from "./lessons/tyt-cografya-1";
+import { tytCografya2 } from "./lessons/tyt-cografya-2";
+import { tytFelsefe1 } from "./lessons/tyt-felsefe-1";
+import { tytFelsefe2 } from "./lessons/tyt-felsefe-2";
+import { tytDin } from "./lessons/tyt-din";
+import { aytMatematik1 } from "./lessons/ayt-matematik-1";
+import { aytMatematik2 } from "./lessons/ayt-matematik-2";
+import { aytMatematik3 } from "./lessons/ayt-matematik-3";
+import { aytMatematik4 } from "./lessons/ayt-matematik-4";
+import { aytFizik1 } from "./lessons/ayt-fizik-1";
+import { aytFizik2 } from "./lessons/ayt-fizik-2";
+import { aytFizik3 } from "./lessons/ayt-fizik-3";
+import { aytKimya1 } from "./lessons/ayt-kimya-1";
+import { aytKimya2 } from "./lessons/ayt-kimya-2";
+import { aytKimya3 } from "./lessons/ayt-kimya-3";
+import { aytBiyoloji1 } from "./lessons/ayt-biyoloji-1";
+import { aytBiyoloji2 } from "./lessons/ayt-biyoloji-2";
+import { aytBiyoloji3 } from "./lessons/ayt-biyoloji-3";
+import { aytEdebiyat1 } from "./lessons/ayt-edebiyat-1";
+import { aytEdebiyat2 } from "./lessons/ayt-edebiyat-2";
+import { aytGeometri1 } from "./lessons/ayt-geometri-1";
+import { aytGeometri2 } from "./lessons/ayt-geometri-2";
+import { aytTarih1 } from "./lessons/ayt-tarih-1";
+import { aytTarih2 } from "./lessons/ayt-tarih-2";
+import { aytTarih3 } from "./lessons/ayt-tarih-3";
+import { aytCografya1 } from "./lessons/ayt-cografya-1";
+import { aytCografya2 } from "./lessons/ayt-cografya-2";
+import { aytFelsefeGrubu1 } from "./lessons/ayt-felsefe-grubu-1";
+import { aytFelsefeGrubu2 } from "./lessons/ayt-felsefe-grubu-2";
+import { aytDin } from "./lessons/ayt-din";
+
+const base: Record<string, string> = {
   "tyt-matematik/temel-kavramlar": String.raw`
 ## Sayı kümeleri
 
@@ -320,4 +366,51 @@ $$\frac{6 + 10}{40 + 10} = \frac{16}{50} = \%32$$
 - Yüzde, **neyin** yüzdesi olduğuna bağlıdır: "yeni fiyat üzerinden" mi, "ilk fiyat üzerinden" mi? Soruyu dikkatli oku.
 - Karışıma madde eklendiğinde toplam miktar da artar; sadece payı değil, paydayı da güncelle.
 `,
+};
+
+export const lessons: Record<string, string> = {
+  ...base,
+  ...tytMatematik,
+  ...tytGeometri1,
+  ...tytGeometri2,
+  ...tytTurkce1,
+  ...tytTurkce2,
+  ...tytFizik1,
+  ...tytFizik2,
+  ...tytKimya1,
+  ...tytKimya2,
+  ...tytBiyoloji1,
+  ...tytBiyoloji2,
+  ...tytTarih1,
+  ...tytTarih2,
+  ...tytCografya1,
+  ...tytCografya2,
+  ...tytFelsefe1,
+  ...tytFelsefe2,
+  ...tytDin,
+  ...aytMatematik1,
+  ...aytMatematik2,
+  ...aytMatematik3,
+  ...aytMatematik4,
+  ...aytFizik1,
+  ...aytFizik2,
+  ...aytFizik3,
+  ...aytKimya1,
+  ...aytKimya2,
+  ...aytKimya3,
+  ...aytBiyoloji1,
+  ...aytBiyoloji2,
+  ...aytBiyoloji3,
+  ...aytEdebiyat1,
+  ...aytEdebiyat2,
+  ...aytGeometri1,
+  ...aytGeometri2,
+  ...aytTarih1,
+  ...aytTarih2,
+  ...aytTarih3,
+  ...aytCografya1,
+  ...aytCografya2,
+  ...aytFelsefeGrubu1,
+  ...aytFelsefeGrubu2,
+  ...aytDin,
 };
